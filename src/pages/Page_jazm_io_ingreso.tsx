@@ -23,7 +23,11 @@ const Page_jazm_io_ingreso: React.FC = () => {
     };
 
     return (
-        <div className="bg-surface text-on-surface min-h-screen flex flex-col items-center justify-center p-6 selection:bg-primary-fixed-dim selection:text-on-primary-fixed w-full">
+        <div className="relative overflow-hidden bg-[#E9F0F9] text-on-surface min-h-screen flex flex-col items-center justify-center p-6 selection:bg-primary-fixed-dim selection:text-on-primary-fixed w-full">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <div className="absolute top-[12%] right-[14%] w-40 h-40 md:w-56 md:h-56 rounded-[2.5rem] bg-gradient-to-br from-emerald-300 to-green-400 rotate-6"></div>
+                <div className="absolute bottom-[14%] left-[6%] w-24 h-24 md:w-32 md:h-32 rounded-[2rem] bg-gradient-to-br from-emerald-300 to-green-400 -rotate-6"></div>
+            </div>
 
             {/* Dynamic Island / TopAppBar Equivalent */}
             <header className="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] md:w-[400px] rounded-full z-50 bg-slate-50/80 backdrop-blur-xl shadow-2xl shadow-sky-900/5 flex justify-between items-center px-6 py-3">
@@ -70,7 +74,10 @@ const Page_jazm_io_ingreso: React.FC = () => {
                     </div>
 
                     {/* Login Form Card */}
-                    <div className="bg-surface-container-lowest p-8 rounded-[2rem] shadow-2xl shadow-sky-900/5 flex flex-col gap-6">
+                    <div className="glass-panel relative overflow-hidden p-8 rounded-[2rem] flex flex-col gap-6">
+                        <div aria-hidden="true" className="pointer-events-none absolute -top-10 -right-10 w-44 h-44 rounded-full bg-emerald-400/50 blur-3xl"></div>
+                        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 w-40 h-40 rounded-full bg-green-300/50 blur-3xl"></div>
+                        <div className="relative flex flex-col gap-6">
                         <form className="flex flex-col gap-5" onSubmit={handleLogin}>
                             {/* Username Field */}
                             {errorMsg && <div className="text-error text-sm font-semibold bg-error-container p-3 rounded-lg text-center">{errorMsg}</div>}
@@ -107,7 +114,7 @@ const Page_jazm_io_ingreso: React.FC = () => {
                             </div>
 
                             {/* Primary CTA */}
-                            <button disabled={loading} className="mt-4 disabled:opacity-50 bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.01] active:scale-[0.98] transition-all flex justify-center items-center gap-3" type="submit">
+                            <button disabled={loading} className="mt-4 disabled:opacity-50 bg-gradient-to-r from-emerald-400 to-green-400 text-slate-900 py-4 rounded-xl font-bold text-lg shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:scale-[1.01] active:scale-[0.98] transition-all flex justify-center items-center gap-3" type="submit">
                                 <span>{loading ? 'Autenticando...' : 'Iniciar Sesión'}</span>
                                 {!loading && <span className="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>}
                             </button>
@@ -117,6 +124,7 @@ const Page_jazm_io_ingreso: React.FC = () => {
                         <div className="flex flex-col gap-4">
                             <div className="flex items-center gap-4">
                                 <div className="h-[1px] flex-1 bg-surface-container-high"></div>
+                        </div>
                                 <span className="text-xs text-outline font-medium uppercase tracking-widest">O entrar con</span>
                                 <div className="h-[1px] flex-1 bg-surface-container-high"></div>
                             </div>
