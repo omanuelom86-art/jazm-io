@@ -40,7 +40,7 @@ const Page_1_1_resumen_de_metas: React.FC = () => {
 {/*  Soft Bar Chart  */}
 <div className="relative w-full h-48 flex items-end justify-between gap-2">
 <div className="w-full bg-surface-container-high h-4 rounded-full overflow-hidden absolute bottom-0">
-<div className="h-full bg-gradient-to-r from-primary to-primary-container w-[74%] rounded-full"></div>
+<div className="h-full bg-gradient-to-r from-emerald-400 to-green-400 w-[74%] rounded-full"></div>
 </div>
 {/*  Individual monthly bars  */}
 <div className="flex-1 flex flex-col items-center gap-2 group">

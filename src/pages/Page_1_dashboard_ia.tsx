@@ -44,7 +44,7 @@ const Page_1_dashboard_ia: React.FC = () => {
             {/*  Bento Grid Layout  */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                 {/*  1.1 Resumen de Metas (Wide)  */}
-                <section className="md:col-span-8 bg-surface-container-lowest rounded-3xl p-8 shadow-sm">
+                <section className="md:col-span-8 card-glass p-8">
                     <div className="flex justify-between items-center mb-8">
                         <h3 className="text-xl font-bold font-headline text-on-surface">Progreso de Metas Mensuales</h3>
                         <span className="text-secondary font-bold text-sm bg-secondary-container/20 px-3 py-1 rounded-full">+12.5% vs mes anterior</span>

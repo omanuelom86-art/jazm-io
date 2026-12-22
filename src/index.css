@@ -59,6 +59,26 @@
         backdrop-filter: blur(var(--glass-blur));
     }
 
+    /* Botones pill: primario verde y secundario de vidrio */
+    .btn-glass {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold text-sm transition-all duration-200 active:scale-[0.98] disabled:opacity-50;
+    }
+
+    .btn-glass-primary {
+        @apply btn-glass bg-gradient-to-r from-emerald-400 to-green-400 text-slate-900 shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:-translate-y-0.5;
+    }
+
+    .btn-glass-secondary {
+        @apply btn-glass text-slate-900 border border-white/70 hover:bg-white/80;
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: blur(var(--glass-blur));
+        backdrop-filter: blur(var(--glass-blur));
+    }
+
+    .card-glass {
+        @apply glass-panel rounded-3xl p-6;
+    }
+
     @media (prefers-reduced-transparency: reduce) {
         .glass-panel {
             background: rgba(255, 255, 255, 0.92);

@@ -114,7 +114,7 @@ const Page_jazm_io_ingreso: React.FC = () => {
                             </div>
 
                             {/* Primary CTA */}
-                            <button disabled={loading} className="mt-4 disabled:opacity-50 bg-gradient-to-r from-emerald-400 to-green-400 text-slate-900 py-4 rounded-xl font-bold text-lg shadow-lg shadow-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/40 hover:scale-[1.01] active:scale-[0.98] transition-all flex justify-center items-center gap-3" type="submit">
+                            <button disabled={loading} className="btn-glass-primary mt-4 w-full py-4 text-lg" type="submit">
                                 <span>{loading ? 'Autenticando...' : 'Iniciar Sesión'}</span>
                                 {!loading && <span className="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>}
                             </button>
@@ -129,11 +129,11 @@ const Page_jazm_io_ingreso: React.FC = () => {
                                 <div className="h-[1px] flex-1 bg-surface-container-high"></div>
                             </div>
                             <div className="grid grid-cols-2 gap-4">
-                                <button type="button" onClick={() => navigate('/1_dashboard_ia')} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface font-medium text-sm">
+                                <button type="button" onClick={() => navigate('/1_dashboard_ia')} className="btn-glass-secondary py-3">
                                     <img alt="Google" className="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzyl05Ped9nkgoEAHH1lUbtYRJsG9PfxsHQ1EIcm-TeqPDazHClRyCjAvjEjSQ-ov_9WtZBCbzExcNGgqJ2vsAI9T5-5xPVlBYA3GY1qCNN2S_VEBpIglxkkBqT68r_wGTjab4F0KoiIfuGGUXxMFFSqE_iqCYmTC5KgpmX90MkJkgmXO0hzNcdJrqKmYbktYh81vPEgBGEWs88I7gZ2MD_ROAB2i7PpkQavxqEsdB9_XQt9kDkDPft6fOfyzDats2-QuGVXwutFk4" />
                                     Google
                                 </button>
-                                <button type="button" onClick={() => navigate('/1_dashboard_ia')} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface font-medium text-sm">
+                                <button type="button" onClick={() => navigate('/1_dashboard_ia')} className="btn-glass-secondary py-3">
                                     <span className="material-symbols-outlined text-xl" data-icon="apple">ios</span>
                                     Apple
                                 </button>
