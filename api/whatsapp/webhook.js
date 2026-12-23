@@ -1,5 +1,5 @@
 // Webhook de WhatsApp Cloud API: verificación (GET) y recepción de mensajes (POST).
-// Cada mensaje se guarda en la tabla wa_messages antes de responder.
+// Cada mensaje se guarda en la tabla mensajes_whatsapp (esquema vivo) antes de responder.
 // Si el guardado falla, responde 500 para que Meta reintente; el identificador único evita duplicados.
 import { verifySignature, parseMessages } from './parse.js';
 
@@ -12,11 +12,27 @@ async function readRawBody(req) {
   return Buffer.concat(chunks);
 }
 
+// Convierte el mensaje normalizado al esquema de la tabla viva mensajes_whatsapp.
+export function aFilaMensaje(m) {
+  return {
+    wamid: m.wa_message_id,
+    telefono: m.from_phone,
+    nombre_perfil: m.from_name,
+    tipo: m.msg_type,
+    texto: m.body,
+    direccion: 'entrante',
+    fecha: m.sent_at,
+    phone_number_id: m.phone_number_id,
+    raw: m.raw,
+  };
+}
+
 async function saveMessages(messages) {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error('Faltan SUPABASE_URL o SUPABASE_SERVICE_ROLE_KEY');
-  const res = await fetch(`${url}/rest/v1/wa_messages?on_conflict=wa_message_id`, {
+  const filas = messages.map(aFilaMensaje);
+  const res = await fetch(`${url}/rest/v1/mensajes_whatsapp?on_conflict=wamid`, {
     method: 'POST',
     headers: {
       apikey: key,
@@ -24,7 +40,7 @@ async function saveMessages(messages) {
       'Content-Type': 'application/json',
       Prefer: 'resolution=ignore-duplicates,return=minimal',
     },
-    body: JSON.stringify(messages),
+    body: JSON.stringify(filas),
   });
   if (!res.ok) throw new Error(`Supabase respondió ${res.status}`);
 }
