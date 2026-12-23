@@ -22,3 +22,14 @@ Menú: solo aparecen 9 pantallas (dashboard, fichas, kanban, conversaciones, Wha
 - Revisión visual y funcional en navegador, con las skills de diseño y frontend-checklist-rules.
 - Carga masiva de bases: solo cuando Oscar la ordene, en el respaldo gratuito del equipo y no en Supabase.
 - Proveedor de IA: decisión pendiente; por ahora sin pago.
+
+## Aplicado a la base en vivo (proyecto xhkphzofegilciavahrs), 22 dic 2026
+- Migración `alias_interno_y_resultados_llamada`: columna `alias` en `pensiones_prospectos` (CLI-XXXXXXXX, único; 2.499 registros con alias distinto) y tabla `call_results` con RLS y dos políticas (solo usuarios aprobados).
+- Bandeja de WhatsApp reescrita para leer `mensajes_whatsapp` y `whatsapp_conversaciones`. Ya no hay asignación de responsable (la tabla en vivo no tiene esa columna).
+- Modal de resultado guarda en `call_results.prospecto_id`.
+
+## Pendiente tras aplicar
+- El embudo (kanban) no puede vincular tarjetas con prospectos: `leads` en vivo no tiene `contact_id`. El botón queda deshabilitado hasta definir ese vínculo.
+- `wa_messages` y su migración (en la rama de webhook) no existen en vivo: el webhook de la rama debe alinearse con `mensajes_whatsapp` antes de desplegarse.
+- Seguridad (detectada, sin cambios): 28 funciones SECURITY DEFINER ejecutables por usuarios autenticados; 8 tablas con RLS sin políticas; protección de contraseñas filtradas desactivada.
+- Datos personales: `pensiones_prospectos` tiene cédula, teléfono y correo en claro. El enmascarado debe aplicarse antes de cualquier salida hacia la IA.

@@ -30,7 +30,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
     const [draggedLeadId, setDraggedLeadId] = useState<string | null>(null);
     const [totalValue, setTotalValue] = useState(0);
     const [resultados, setResultados] = useState<Record<string, EventoHistorial[]>>({});
-    const [registrando, setRegistrando] = useState<{ contactId: string; leadId: string; nombre: string } | null>(null);
+    const [registrando, setRegistrando] = useState<{ contactId: string; nombre: string } | null>(null);
 
     // Resultados de llamada por contacto, para mostrar último resultado y próxima acción.
     const cargarResultados = async (lista: Lead[]) => {
@@ -38,13 +38,13 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
         if (ids.length === 0) { setResultados({}); return; }
         const { data, error } = await supabase
             .from('call_results')
-            .select('contact_id, result, created_at')
-            .in('contact_id', ids)
+            .select('prospecto_id, result, created_at')
+            .in('prospecto_id', ids)
             .order('created_at', { ascending: true });
         if (error) { console.error('Error cargando resultados:', error); return; }
         const mapa: Record<string, EventoHistorial[]> = {};
-        for (const r of (data ?? []) as (EventoHistorial & { contact_id: string })[]) {
-            (mapa[r.contact_id] ??= []).push({ result: r.result as ResultadoContacto, created_at: r.created_at });
+        for (const r of (data ?? []) as (EventoHistorial & { prospecto_id: string })[]) {
+            (mapa[r.prospecto_id] ??= []).push({ result: r.result as ResultadoContacto, created_at: r.created_at });
         }
         setResultados(mapa);
     };
@@ -231,7 +231,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                         <button
                                             type="button"
                                             disabled={!lead.contact_id}
-                                            onClick={() => lead.contact_id && setRegistrando({ contactId: lead.contact_id, leadId: lead.id, nombre: lead.title })}
+                                            onClick={() => lead.contact_id && setRegistrando({ contactId: lead.contact_id, nombre: lead.title })}
                                             className="mb-3 w-full rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
                                         >
                                             Registrar resultado
@@ -262,7 +262,6 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
             {registrando && (
                 <RegistrarResultadoLlamada
                     contactId={registrando.contactId}
-                    leadId={registrando.leadId}
                     nombreContacto={registrando.nombre}
                     onGuardado={() => { setRegistrando(null); cargarResultados(leads); }}
                     onCerrar={() => setRegistrando(null)}

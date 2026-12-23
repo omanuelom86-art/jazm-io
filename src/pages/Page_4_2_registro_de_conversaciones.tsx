@@ -1,80 +1,104 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from '../lib/supabase';
-import {
-  MensajeWA,
-  agruparConversaciones,
-  filtrarConversaciones,
-  Conversacion,
-} from '../lib/bandeja';
+import { MensajeWA, agruparConversaciones, filtrarConversaciones, Conversacion } from '../lib/bandeja';
 
-// Bandeja de WhatsApp: lista de conversaciones, historial del contacto y asignación.
-// Solo lee y asigna. No envía mensajes: eso requiere confirmación explícita.
+// Bandeja de WhatsApp sobre las tablas en vivo: mensajes_whatsapp y whatsapp_conversaciones.
+// Solo lee y marca como leído. No envía mensajes: eso requiere confirmación explícita.
+
+interface FilaMensaje {
+  id: string;
+  wamid: string;
+  telefono: string;
+  nombre_perfil: string | null;
+  tipo: string;
+  texto: string | null;
+  fecha: string;
+  direccion: string;
+}
+
+interface FilaConversacion {
+  telefono: string;
+  no_leidos: number | null;
+}
 
 const Page_4_2_registro_de_conversaciones: React.FC = () => {
   const [mensajes, setMensajes] = useState<MensajeWA[]>([]);
+  const [noLeidos, setNoLeidos] = useState<Record<string, number>>({});
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [busqueda, setBusqueda] = useState('');
   const [seleccionado, setSeleccionado] = useState<string | null>(null);
-  const [usuarioId, setUsuarioId] = useState<string | null>(null);
 
   const cargar = useCallback(async () => {
     setCargando(true);
     setError(null);
-    const { data, error: e } = await supabase
-      .from('wa_messages')
-      .select('id, wa_message_id, from_phone, from_name, msg_type, body, sent_at, assigned_to, read_at')
-      .order('sent_at', { ascending: false })
-      .limit(1000);
-    if (e) {
+    const [msgs, convs] = await Promise.all([
+      supabase
+        .from('mensajes_whatsapp')
+        .select('id, wamid, telefono, nombre_perfil, tipo, texto, fecha, direccion')
+        .order('fecha', { ascending: false })
+        .limit(1000),
+      supabase.from('whatsapp_conversaciones').select('telefono, no_leidos'),
+    ]);
+    if (msgs.error || convs.error) {
       setError('No se pudieron cargar las conversaciones. Revisá la conexión y reintentá.');
     } else {
-      setMensajes((data ?? []) as MensajeWA[]);
+      const filas = (msgs.data ?? []) as FilaMensaje[];
+      setMensajes(
+        filas.map((f) => ({
+          id: f.id,
+          wa_message_id: f.wamid,
+          from_phone: f.telefono,
+          from_name: f.nombre_perfil,
+          msg_type: f.tipo,
+          body: f.texto,
+          sent_at: f.fecha,
+          assigned_to: null,
+          // Solo los entrantes cuentan como sin leer.
+          read_at: f.direccion === 'entrante' ? null : f.fecha,
+        })),
+      );
+      const mapa: Record<string, number> = {};
+      for (const c of (convs.data ?? []) as FilaConversacion[]) mapa[c.telefono] = c.no_leidos ?? 0;
+      setNoLeidos(mapa);
     }
     setCargando(false);
   }, []);
 
   useEffect(() => {
     cargar();
-    supabase.auth.getUser().then(({ data }) => setUsuarioId(data.user?.id ?? null));
   }, [cargar]);
 
-  const conversaciones = useMemo(() => agruparConversaciones(mensajes), [mensajes]);
+  const conversaciones = useMemo(() => {
+    return agruparConversaciones(mensajes).map((c) => ({
+      ...c,
+      // El contador real viene de whatsapp_conversaciones.no_leidos.
+      sinLeer: noLeidos[c.telefono] ?? c.sinLeer,
+    }));
+  }, [mensajes, noLeidos]);
+
   const visibles = useMemo(() => filtrarConversaciones(conversaciones, busqueda), [conversaciones, busqueda]);
   const actual: Conversacion | undefined = conversaciones.find((c) => c.telefono === seleccionado);
 
   const abrir = async (c: Conversacion) => {
     setSeleccionado(c.telefono);
-    const pendientes = c.mensajes.filter((m) => m.read_at === null).map((m) => m.id);
-    if (pendientes.length === 0) return;
-    const ahora = new Date().toISOString();
+    if (!c.sinLeer) return;
     const { error: e } = await supabase
-      .from('wa_messages')
-      .update({ read_at: ahora })
-      .in('id', pendientes);
+      .from('whatsapp_conversaciones')
+      .update({ no_leidos: 0 })
+      .eq('telefono', c.telefono);
     if (e) {
       setError('No se pudo marcar como leído. Reintentá.');
       return;
     }
-    setMensajes((prev) => prev.map((m) => (pendientes.includes(m.id) ? { ...m, read_at: ahora } : m)));
-  };
-
-  const asignar = async (valor: string | null) => {
-    if (!actual) return;
-    const ids = actual.mensajes.map((m) => m.id);
-    const { error: e } = await supabase.from('wa_messages').update({ assigned_to: valor }).in('id', ids);
-    if (e) {
-      setError('No se pudo asignar la conversación. Reintentá.');
-      return;
-    }
-    setMensajes((prev) => prev.map((m) => (ids.includes(m.id) ? { ...m, assigned_to: valor } : m)));
+    setNoLeidos((prev) => ({ ...prev, [c.telefono]: 0 }));
   };
 
   return (
     <div className="w-full max-w-7xl mx-auto">
       <header className="mb-8">
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 mb-2">Bandeja de WhatsApp</h1>
-        <p className="text-slate-700">Conversaciones recibidas, historial por contacto y responsable de cada una.</p>
+        <p className="text-slate-700">Conversaciones recibidas y su historial por contacto.</p>
       </header>
 
       {error && (
@@ -102,7 +126,7 @@ const Page_4_2_registro_de_conversaciones: React.FC = () => {
 
           {!cargando && !error && conversaciones.length === 0 && (
             <p className="rounded-xl border border-dashed border-slate-500 p-6 text-center text-slate-700">
-              Todavía no hay mensajes recibidos. Aparecerán aquí cuando un cliente escriba al número conectado.
+              Todavía no hay mensajes recibidos.
             </p>
           )}
 
@@ -145,27 +169,9 @@ const Page_4_2_registro_de_conversaciones: React.FC = () => {
 
           {actual && (
             <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 pb-4">
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900">{actual.nombre}</h2>
-                  <p className="text-sm text-slate-700">Teléfono: {actual.telefono}</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  {actual.asignadoA ? (
-                    <>
-                      <span className="text-sm text-slate-800">
-                        {actual.asignadoA === usuarioId ? 'Asignada a vos' : 'Asignada a otra persona'}
-                      </span>
-                      <button type="button" onClick={() => asignar(null)} className="rounded-lg border border-slate-700 px-3 py-1 text-sm font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
-                        Quitar asignación
-                      </button>
-                    </>
-                  ) : (
-                    <button type="button" onClick={() => usuarioId && asignar(usuarioId)} disabled={!usuarioId} className="rounded-lg bg-slate-900 px-3 py-1 text-sm font-semibold text-white disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900">
-                      Asignarme
-                    </button>
-                  )}
-                </div>
+              <div className="border-b border-slate-300 pb-4">
+                <h2 className="text-xl font-bold text-slate-900">{actual.nombre}</h2>
+                <p className="text-sm text-slate-700">Teléfono: {actual.telefono}</p>
               </div>
 
               <ol className="flex flex-col gap-3" aria-label="Mensajes">

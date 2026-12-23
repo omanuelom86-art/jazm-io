@@ -4,7 +4,7 @@ import { validarResultadoLlamada } from '../lib/cadencia';
 import { RESULTADOS_LABEL, ResultadoContacto } from '../types/crm';
 
 // Modal para registrar el resultado de una llamada, WhatsApp o visita a un contacto.
-// Guarda en call_results. Usa las mismas reglas que la lógica de cadencia.
+// Guarda en call_results (prospecto_id). Usa las mismas reglas que la lógica de cadencia.
 
 type Canal = 'llamada' | 'whatsapp' | 'presencial';
 
@@ -16,13 +16,12 @@ const CANALES: { valor: Canal; etiqueta: string }[] = [
 
 interface Props {
   contactId: string;
-  leadId?: string | null;
   nombreContacto: string;
   onGuardado: () => void;
   onCerrar: () => void;
 }
 
-const RegistrarResultadoLlamada: React.FC<Props> = ({ contactId, leadId = null, nombreContacto, onGuardado, onCerrar }) => {
+const RegistrarResultadoLlamada: React.FC<Props> = ({ contactId, nombreContacto, onGuardado, onCerrar }) => {
   const [canal, setCanal] = useState<Canal>('llamada');
   const [resultado, setResultado] = useState<ResultadoContacto | ''>('');
   const [notas, setNotas] = useState('');
@@ -51,8 +50,7 @@ const RegistrarResultadoLlamada: React.FC<Props> = ({ contactId, leadId = null, 
     setGuardando(true);
     setErrores([]);
     const { error } = await supabase.from('call_results').insert({
-      contact_id: contactId,
-      lead_id: leadId,
+      prospecto_id: contactId,
       channel: canal,
       result: resultado,
       notes: notas.trim() || null,
