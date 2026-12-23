@@ -6,7 +6,7 @@ import RegistrarResultadoLlamada from '../components/RegistrarResultadoLlamada';
 
 type Lead = {
     id: string;
-    contact_id: string | null;
+    prospecto_id: string | null;
     column_id: string;
     title: string;
     subtitle: string;
@@ -34,7 +34,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
 
     // Resultados de llamada por contacto, para mostrar último resultado y próxima acción.
     const cargarResultados = async (lista: Lead[]) => {
-        const ids = [...new Set(lista.map((l) => l.contact_id).filter((x): x is string => !!x))];
+        const ids = [...new Set(lista.map((l) => l.prospecto_id).filter((x): x is string => !!x))];
         if (ids.length === 0) { setResultados({}); return; }
         const { data, error } = await supabase
             .from('call_results')
@@ -206,9 +206,9 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                         <h4 className="font-headline font-bold text-on-surface mb-1 leading-tight">{lead.title}</h4>
                                         <p className="text-xs text-outline mb-2">{lead.subtitle}</p>
                                         {(() => {
-                                            const hist = lead.contact_id ? resultados[lead.contact_id] ?? [] : [];
+                                            const hist = lead.prospecto_id ? resultados[lead.prospecto_id] ?? [] : [];
                                             const ultimo = hist[hist.length - 1];
-                                            const accion = lead.contact_id ? proximaAccion(hist) : null;
+                                            const accion = lead.prospecto_id ? proximaAccion(hist) : null;
                                             return (
                                                 <div className="mb-3 space-y-1 text-xs text-slate-800">
                                                     <p>
@@ -217,7 +217,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                                     </p>
                                                     <p>
                                                         <span className="font-semibold">Próxima acción: </span>
-                                                        {!lead.contact_id
+                                                        {!lead.prospecto_id
                                                             ? 'Sin contacto vinculado'
                                                             : accion === null
                                                                 ? (hist.length ? 'Cerrado, no insistir' : 'Primer contacto pendiente')
@@ -230,8 +230,8 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                         })()}
                                         <button
                                             type="button"
-                                            disabled={!lead.contact_id}
-                                            onClick={() => lead.contact_id && setRegistrando({ contactId: lead.contact_id, nombre: lead.title })}
+                                            disabled={!lead.prospecto_id}
+                                            onClick={() => lead.prospecto_id && setRegistrando({ contactId: lead.prospecto_id, nombre: lead.title })}
                                             className="mb-3 w-full rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
                                         >
                                             Registrar resultado
