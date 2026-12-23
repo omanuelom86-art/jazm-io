@@ -11,6 +11,7 @@ export interface MensajeWA {
   sent_at: string;
   assigned_to: string | null;
   read_at: string | null;
+  direccion?: 'entrante' | 'saliente';
 }
 
 export interface Conversacion {
