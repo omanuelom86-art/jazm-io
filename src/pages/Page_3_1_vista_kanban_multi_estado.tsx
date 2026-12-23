@@ -1,8 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
+import { proximaAccion, EventoHistorial } from '../lib/cadencia';
+import { RESULTADOS_LABEL, ResultadoContacto } from '../types/crm';
+import RegistrarResultadoLlamada from '../components/RegistrarResultadoLlamada';
 
 type Lead = {
     id: string;
+    contact_id: string | null;
     column_id: string;
     title: string;
     subtitle: string;
@@ -25,6 +29,25 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const [draggedLeadId, setDraggedLeadId] = useState<string | null>(null);
     const [totalValue, setTotalValue] = useState(0);
+    const [resultados, setResultados] = useState<Record<string, EventoHistorial[]>>({});
+    const [registrando, setRegistrando] = useState<{ contactId: string; leadId: string; nombre: string } | null>(null);
+
+    // Resultados de llamada por contacto, para mostrar último resultado y próxima acción.
+    const cargarResultados = async (lista: Lead[]) => {
+        const ids = [...new Set(lista.map((l) => l.contact_id).filter((x): x is string => !!x))];
+        if (ids.length === 0) { setResultados({}); return; }
+        const { data, error } = await supabase
+            .from('call_results')
+            .select('contact_id, result, created_at')
+            .in('contact_id', ids)
+            .order('created_at', { ascending: true });
+        if (error) { console.error('Error cargando resultados:', error); return; }
+        const mapa: Record<string, EventoHistorial[]> = {};
+        for (const r of (data ?? []) as (EventoHistorial & { contact_id: string })[]) {
+            (mapa[r.contact_id] ??= []).push({ result: r.result as ResultadoContacto, created_at: r.created_at });
+        }
+        setResultados(mapa);
+    };
 
     // Cargar datos en vivo!
     useEffect(() => {
@@ -36,6 +59,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
             } else if (data) {
                 setLeads(data);
                 calcularTotal(data);
+                cargarResultados(data);
             }
             setLoading(false);
         };
@@ -119,7 +143,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                     <div>
                         <span className="text-[10px] uppercase tracking-widest text-outline font-bold">Valor Total Real</span>
                         <p className="text-xl font-headline font-extrabold text-primary">
-                            €{totalValue.toLocaleString('es-ES')}
+                            ₡{totalValue.toLocaleString('es-CR')}
                         </p>
                     </div>
                     <div className="h-8 w-px bg-outline-variant"></div>
@@ -180,7 +204,38 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                             </div>
                                         </div>
                                         <h4 className="font-headline font-bold text-on-surface mb-1 leading-tight">{lead.title}</h4>
-                                        <p className="text-xs text-outline mb-4">{lead.subtitle}</p>
+                                        <p className="text-xs text-outline mb-2">{lead.subtitle}</p>
+                                        {(() => {
+                                            const hist = lead.contact_id ? resultados[lead.contact_id] ?? [] : [];
+                                            const ultimo = hist[hist.length - 1];
+                                            const accion = lead.contact_id ? proximaAccion(hist) : null;
+                                            return (
+                                                <div className="mb-3 space-y-1 text-xs text-slate-800">
+                                                    <p>
+                                                        <span className="font-semibold">Último resultado: </span>
+                                                        {ultimo ? RESULTADOS_LABEL[ultimo.result] : 'Sin llamadas registradas'}
+                                                    </p>
+                                                    <p>
+                                                        <span className="font-semibold">Próxima acción: </span>
+                                                        {!lead.contact_id
+                                                            ? 'Sin contacto vinculado'
+                                                            : accion === null
+                                                                ? (hist.length ? 'Cerrado, no insistir' : 'Primer contacto pendiente')
+                                                                : accion.accion === 'primer_contacto'
+                                                                    ? 'Primer contacto'
+                                                                    : `${accion.accion.replace(/_/g, ' ')} · ${accion.fecha.toLocaleDateString('es-CR')}`}
+                                                    </p>
+                                                </div>
+                                            );
+                                        })()}
+                                        <button
+                                            type="button"
+                                            disabled={!lead.contact_id}
+                                            onClick={() => lead.contact_id && setRegistrando({ contactId: lead.contact_id, leadId: lead.id, nombre: lead.title })}
+                                            className="mb-3 w-full rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-100 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                                        >
+                                            Registrar resultado
+                                        </button>
                                         <div className="flex items-center justify-between pt-3 border-t border-surface-container">
                                             <p className="font-bold text-sm text-primary">{lead.amount}</p>
                                         </div>
@@ -203,6 +258,16 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                     );
                 })}
             </section>
+
+            {registrando && (
+                <RegistrarResultadoLlamada
+                    contactId={registrando.contactId}
+                    leadId={registrando.leadId}
+                    nombreContacto={registrando.nombre}
+                    onGuardado={() => { setRegistrando(null); cargarResultados(leads); }}
+                    onCerrar={() => setRegistrando(null)}
+                />
+            )}
         </div>
     );
 };
