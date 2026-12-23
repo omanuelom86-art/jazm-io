@@ -1,5 +1,9 @@
 # Pendientes del CRM (estado al 22 dic 2026)
 
+Rama integrada: feature/crm-pensiones-integrado (une bandeja, enmascarado, alias, cadencia y modal). Sin aplicar a Supabase ni desplegar.
+
+Menú: solo aparecen 9 pantallas (dashboard, fichas, kanban, conversaciones, WhatsApp, usuarios, permisos, preferencias y notificaciones). Las demás tienen su ruta intacta y se reactivan en RUTAS_VISIBLES (src/components/Sidebar.tsx).
+
 ## Hecho (en ramas, sin aplicar a producción)
 - Webhook de WhatsApp que guarda mensajes entrantes (rama feature/webhook-whatsapp-persistencia).
 - Enmascarado de cédula, teléfono, correo y nombre antes de cualquier salida externa (rama feature/enmascarado-datos).

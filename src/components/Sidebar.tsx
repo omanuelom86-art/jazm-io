@@ -102,6 +102,24 @@ const modules = [
     }
 ];
 
+// Solo aparecen en el menú las pantallas que ya funcionan con datos reales para pensiones.
+// Las demás siguen en el código (rutas intactas) y se reactivan agregando su ruta aquí.
+const RUTAS_VISIBLES = new Set<string>([
+    '1_dashboard_ia',
+    '22_gesti_n_de_fichas_y_expedientes',
+    '31_vista_kanban_multi_estado',
+    '42_registro_de_conversaciones',
+    '61_integraci_n_de_whatsapp_web',
+    '71_administraci_n_de_usuarios_humanos',
+    '72_definici_n_de_permisos_por_rol',
+    '91_preferencias_de_empresa',
+    '92_notificaciones_y_alertas',
+]);
+
+const modulosVisibles = modules
+    .map((mod) => ({ ...mod, routes: mod.routes.filter((r) => RUTAS_VISIBLES.has(r.path)) }))
+    .filter((mod) => mod.routes.length > 0);
+
 const Sidebar: React.FC = () => {
     const [collapsed, setCollapsed] = useState(false);
     const [expandedModule, setExpandedModule] = useState<string | null>('1');
@@ -122,7 +140,7 @@ const Sidebar: React.FC = () => {
             </div>
 
             <nav className="flex-1 overflow-y-auto px-4 py-2 space-y-2 custom-scrollbar">
-                {modules.map((mod) => (
+                {modulosVisibles.map((mod) => (
                     <div key={mod.id} className="space-y-1">
                         <button
                             onClick={() => !collapsed && setExpandedModule(expandedModule === mod.id ? null : mod.id)}
