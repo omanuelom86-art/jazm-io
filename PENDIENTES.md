@@ -48,13 +48,14 @@ Hecho en código (rama feature/crm-pensiones-integrado):
 - Webhook guarda en mensajes_whatsapp y actualiza whatsapp_conversaciones (no leídos se suma; con lotes simultáneos del mismo número puede contar de menos).
 
 Pendiente de Oscar:
-- Activar "Leaked password protection" en Supabase → Authentication → Attack Protection.
-- Monto de los 8 leads importados (moneda y valor).
-- Decidir si se borra supabase/migrations/20261222_wa_messages.sql de la rama (obsoleta, nunca aplicada).
+- Activar "Prevent use of leaked passwords" es de plan Pro: no aplica con costo cero. Alternativa hecha en el registro (HaveIBeenPwned por prefijo).
+- Monto de los 8 leads importados: lo carga Oscar a mano.
+- Flujo de cambio de contraseña: no existe; la recuperación solo muestra un aviso.
 
 Revisado y sin cambios (advertencias de diseño, no fallas):
 - Funciones SECURITY DEFINER: validan rol o correo internamente; ninguna es ejecutable por anon.
 - Tablas con RLS sin políticas: bloqueo total para API, no exposición.
 
 Pendiente de prueba real:
-- Embudo, bandeja y webhook con sesión y con un número de WhatsApp conectado.
+- Embudo y bandeja con sesión (no probado en navegador). Webhook: probado con mensaje real de otro número.
+- Validación de contraseña filtrada en registro: probada con datos simulados, no contra la API real.
