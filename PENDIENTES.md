@@ -1,0 +1,20 @@
+# Pendientes del CRM (estado al 22 dic 2026)
+
+## Hecho (en ramas, sin aplicar a producción)
+- Webhook de WhatsApp que guarda mensajes entrantes (rama feature/webhook-whatsapp-persistencia).
+- Enmascarado de cédula, teléfono, correo y nombre antes de cualquier salida externa (rama feature/enmascarado-datos).
+- Alias interno CLI-XXXXXXXX por contacto (migración en rama feature/contacto-oportunidad-resultado-llamada).
+- Cadencia de seguimiento y reglas de resultado de llamada, con pruebas (api/lib/cadencia.js).
+
+## Pendiente
+- Aplicar migraciones a Supabase: primero en un proyecto de prueba, luego en producción, con aprobación explícita.
+- Guardar mensajes salientes y vista de historial por contacto (bandeja).
+- Envío de mensajes desde la bandeja: requiere confirmación explícita antes de enviar a un cliente real.
+- Plantillas aprobadas para mensajes fuera de la ventana de 24 horas.
+- Conectar el embudo al contacto y al último resultado de llamada.
+- Modal de registro de resultado de llamada (canal y resultado).
+- Vista de cadencia en el embudo.
+- Limpieza de pantallas: quitar del menú lo que no aplica a pensiones y lo que no tiene datos reales.
+- Revisión visual y funcional en navegador, con las skills de diseño y frontend-checklist-rules.
+- Carga masiva de bases: solo cuando Oscar la ordene, en el respaldo gratuito del equipo y no en Supabase.
+- Proveedor de IA: decisión pendiente; por ahora sin pago.
