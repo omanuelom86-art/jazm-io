@@ -100,25 +100,27 @@ const modules = [
             { name: 'Soporte Técnico', path: '112_soporte_t_cnico_directo' }
         ]
     }
+    ,{
+        id: '12', title: 'Pantallas adicionales', icon: LayoutDashboard, routes: [
+            { name: 'Soporte y acceso directo', path: 'extra_soporte_acceso_directo' },
+            { name: 'Insights predictivos IA', path: 'extra_insights_predictivos_ia' },
+            { name: 'Configuración CRM (versión 2)', path: 'extra_configuracion_crm_embudos' },
+            { name: 'Monedas y conversión', path: 'extra_monedas_y_conversion' },
+            { name: 'Embudos y oportunidades', path: 'extra_embudos_y_oportunidades' },
+            { name: 'Configuración del widget', path: 'extra_configuracion_widget' },
+            { name: 'Ayuda y soporte', path: 'extra_ayuda_y_soporte' },
+            { name: 'Conexión de redes y WhatsApp', path: 'extra_conexion_redes_whatsapp' },
+            { name: 'Configuración CRM', path: 'extra_configuracion_crm' },
+            { name: 'Configuración general', path: 'extra_configuracion_general' },
+            { name: 'Dashboard IA (versión alterna)', path: 'extra_dashboard_ia_alterno' },
+            { name: 'Estadísticas de agentes IA', path: 'extra_estadisticas_agentes_ia' },
+            { name: 'Gestión de embudos kanban', path: 'extra_gestion_embudos_kanban' },
+            { name: 'Empleados virtuales', path: 'extra_empleados_virtuales' },
+            { name: 'Equipos y roles', path: 'extra_equipos_y_roles' },
+            { name: 'Panel de superadministrador', path: 'extra_panel_superadministrador' }
+        ]
+    }
 ];
-
-// Solo aparecen en el menú las pantallas que ya funcionan con datos reales para pensiones.
-// Las demás siguen en el código (rutas intactas) y se reactivan agregando su ruta aquí.
-const RUTAS_VISIBLES = new Set<string>([
-    '1_dashboard_ia',
-    '22_gesti_n_de_fichas_y_expedientes',
-    '31_vista_kanban_multi_estado',
-    '42_registro_de_conversaciones',
-    '61_integraci_n_de_whatsapp_web',
-    '71_administraci_n_de_usuarios_humanos',
-    '72_definici_n_de_permisos_por_rol',
-    '91_preferencias_de_empresa',
-    '92_notificaciones_y_alertas',
-]);
-
-const modulosVisibles = modules
-    .map((mod) => ({ ...mod, routes: mod.routes.filter((r) => RUTAS_VISIBLES.has(r.path)) }))
-    .filter((mod) => mod.routes.length > 0);
 
 const Sidebar: React.FC = () => {
     const [collapsed, setCollapsed] = useState(false);
@@ -140,7 +142,7 @@ const Sidebar: React.FC = () => {
             </div>
 
             <nav className="flex-1 overflow-y-auto px-4 py-2 space-y-2 custom-scrollbar">
-                {modulosVisibles.map((mod) => (
+                {modules.map((mod) => (
                     <div key={mod.id} className="space-y-1">
                         <button
                             onClick={() => !collapsed && setExpandedModule(expandedModule === mod.id ? null : mod.id)}

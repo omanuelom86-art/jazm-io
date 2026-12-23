@@ -62,6 +62,22 @@ const Page_10_3_reportes_de_ingresos_y_gastos = lazy(() => import('./pages/Page_
 
 const Page_11_1_documentaci_n_y_tutoriales = lazy(() => import('./pages/Page_11_1_documentaci_n_y_tutoriales'));
 const Page_11_2_soporte_t_cnico_directo = lazy(() => import('./pages/Page_11_2_soporte_t_cnico_directo'));
+const Page_10_4_soporte_y_acceso_directo = lazy(() => import('./pages/Page_10_4_soporte_y_acceso_directo'));
+const Page_1_4_insights_predictivos_ia = lazy(() => import('./pages/Page_1_4_insights_predictivos_ia'));
+const Page_2_configuraci_n_crm = lazy(() => import('./pages/Page_2_configuraci_n_crm'));
+const Page_3_4_gesti_n_de_monedas_y_conversi_n = lazy(() => import('./pages/Page_3_4_gesti_n_de_monedas_y_conversi_n'));
+const Page_3_embudos_y_oportunidades = lazy(() => import('./pages/Page_3_embudos_y_oportunidades'));
+const Page_8_configuraci_n_del_widget = lazy(() => import('./pages/Page_8_configuraci_n_del_widget'));
+const Page_ayuda_y_soporte = lazy(() => import('./pages/Page_ayuda_y_soporte'));
+const Page_conexi_n_de_redes_y_whatsapp = lazy(() => import('./pages/Page_conexi_n_de_redes_y_whatsapp'));
+const Page_configuraci_n_crm = lazy(() => import('./pages/Page_configuraci_n_crm'));
+const Page_configuraci_n_general = lazy(() => import('./pages/Page_configuraci_n_general'));
+const Page_dashboard_ia = lazy(() => import('./pages/Page_dashboard_ia'));
+const Page_estad_sticas_de_agentes_ia = lazy(() => import('./pages/Page_estad_sticas_de_agentes_ia'));
+const Page_gesti_n_de_embudos_kanban = lazy(() => import('./pages/Page_gesti_n_de_embudos_kanban'));
+const Page_gesti_n_de_empleados_virtuales = lazy(() => import('./pages/Page_gesti_n_de_empleados_virtuales'));
+const Page_gesti_n_de_equipos_y_roles = lazy(() => import('./pages/Page_gesti_n_de_equipos_y_roles'));
+const Page_panel_s_per_administrador = lazy(() => import('./pages/Page_panel_s_per_administrador'));
 
 const App: React.FC = () => {
     return (
@@ -118,6 +134,22 @@ const App: React.FC = () => {
 
                         <Route path="/111_documentaci_n_y_tutoriales" element={<Page_11_1_documentaci_n_y_tutoriales />} />
                         <Route path="/112_soporte_t_cnico_directo" element={<Page_11_2_soporte_t_cnico_directo />} />
+                        <Route path="/extra_soporte_acceso_directo" element={<Page_10_4_soporte_y_acceso_directo />} />
+                        <Route path="/extra_insights_predictivos_ia" element={<Page_1_4_insights_predictivos_ia />} />
+                        <Route path="/extra_configuracion_crm_embudos" element={<Page_2_configuraci_n_crm />} />
+                        <Route path="/extra_monedas_y_conversion" element={<Page_3_4_gesti_n_de_monedas_y_conversi_n />} />
+                        <Route path="/extra_embudos_y_oportunidades" element={<Page_3_embudos_y_oportunidades />} />
+                        <Route path="/extra_configuracion_widget" element={<Page_8_configuraci_n_del_widget />} />
+                        <Route path="/extra_ayuda_y_soporte" element={<Page_ayuda_y_soporte />} />
+                        <Route path="/extra_conexion_redes_whatsapp" element={<Page_conexi_n_de_redes_y_whatsapp />} />
+                        <Route path="/extra_configuracion_crm" element={<Page_configuraci_n_crm />} />
+                        <Route path="/extra_configuracion_general" element={<Page_configuraci_n_general />} />
+                        <Route path="/extra_dashboard_ia_alterno" element={<Page_dashboard_ia />} />
+                        <Route path="/extra_estadisticas_agentes_ia" element={<Page_estad_sticas_de_agentes_ia />} />
+                        <Route path="/extra_gestion_embudos_kanban" element={<Page_gesti_n_de_embudos_kanban />} />
+                        <Route path="/extra_empleados_virtuales" element={<Page_gesti_n_de_empleados_virtuales />} />
+                        <Route path="/extra_equipos_y_roles" element={<Page_gesti_n_de_equipos_y_roles />} />
+                        <Route path="/extra_panel_superadministrador" element={<Page_panel_s_per_administrador />} />
 
                         {/* Redirección por defecto al entrar al dashboard */}
                         <Route path="" element={<Navigate to="/1_dashboard_ia" replace />} />
