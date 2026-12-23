@@ -23,9 +23,9 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).send('Method Not Allowed');
 
   const url = process.env.SUPABASE_URL;
-  const anon = process.env.SUPABASE_ANON_KEY;
+  const anon = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const waToken = process.env.WHATSAPP_TOKEN;
+  const waToken = process.env.WHATSAPP_ACCESS_TOKEN || process.env.WHATSAPP_TOKEN;
   if (!url || !anon || !key || !waToken) return res.status(500).send('Configuración incompleta');
 
   const bearer = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
@@ -40,10 +40,13 @@ export default async function handler(req, res) {
 
   const cabeceras = { apikey: key, Authorization: `Bearer ${key}` };
   const ultimo = await fetch(
-    `${url}/rest/v1/mensajes_whatsapp?telefono=eq.${destino}&direccion=eq.entrante&select=fecha&order=fecha.desc&limit=1`,
+    `${url}/rest/v1/mensajes_whatsapp?telefono=eq.${destino}&direccion=eq.entrante&select=fecha,phone_number_id&order=fecha.desc&limit=1`,
     { headers: cabeceras },
   ).then((r) => r.json());
   const dentroVentana = ultimo[0] && Date.now() - new Date(ultimo[0].fecha).getTime() < VENTANA_MS;
+  // El número de WhatsApp sale de la propia conversación; si no hay, se usa el que indique la pantalla.
+  const numeroId = phone_number_id || ultimo[0]?.phone_number_id;
+  if (!numeroId || numeroId === 'unknown') return res.status(400).send('No se conoce el número de WhatsApp de esta conversación');
 
   let payload;
   if (plantilla?.name) {
@@ -55,7 +58,7 @@ export default async function handler(req, res) {
     payload = { messaging_product: 'whatsapp', to: destino, type: 'text', text: { body: String(texto).slice(0, 4096) } };
   }
 
-  const envio = await fetch(`https://graph.facebook.com/v21.0/${phone_number_id || process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+  const envio = await fetch(`https://graph.facebook.com/v21.0/${numeroId}/messages`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${waToken}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -69,7 +72,7 @@ export default async function handler(req, res) {
     method: 'POST',
     headers: { ...cabeceras, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify([{ wamid: datos.messages?.[0]?.id ?? `local-${Date.now()}`, telefono: destino, tipo: 'text',
-      texto: textoGuardado, direccion: 'saliente', fecha: ahora, phone_number_id: phone_number_id || process.env.WHATSAPP_PHONE_NUMBER_ID || 'unknown' }]),
+      texto: textoGuardado, direccion: 'saliente', fecha: ahora, phone_number_id: numeroId }]),
   });
   await fetch(`${url}/rest/v1/whatsapp_conversaciones?on_conflict=telefono`, {
     method: 'POST',
