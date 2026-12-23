@@ -33,3 +33,28 @@ Menú: solo aparecen 9 pantallas (dashboard, fichas, kanban, conversaciones, Wha
 - `wa_messages` y su migración (en la rama de webhook) no existen en vivo: el webhook de la rama debe alinearse con `mensajes_whatsapp` antes de desplegarse.
 - Seguridad (detectada, sin cambios): 28 funciones SECURITY DEFINER ejecutables por usuarios autenticados; 8 tablas con RLS sin políticas; protección de contraseñas filtradas desactivada.
 - Datos personales: `pensiones_prospectos` tiene cédula, teléfono y correo en claro. El enmascarado debe aplicarse antes de cualquier salida hacia la IA.
+
+## Estado al 22 dic 2026 (noche)
+Hecho en la base viva (proyecto xhkphzofegilciavahrs):
+- `pensiones_prospectos.alias` (CLI-XXXXXXXX, único) y tabla `call_results` con RLS.
+- `leads.prospecto_id` (nullable, FK a pensiones_prospectos).
+- `leads`: columnas column_id, title, subtitle, amount, tag_text, tag_class, energy, energy_color.
+- Restricción `leads_ganada_requiere_contacto`: column_id = 'ganada' exige prospecto_id.
+- 8 leads existentes: column_id 'prospeccion', título desde name, monto €0 (pendiente corregir moneda).
+
+Hecho en código (rama feature/crm-pensiones-integrado):
+- Bandeja lee mensajes_whatsapp y whatsapp_conversaciones.
+- Embudo: contacto opcional al crear, botón Ligar contacto, columna Ganada.
+- Webhook guarda en mensajes_whatsapp y actualiza whatsapp_conversaciones (no leídos se suma; con lotes simultáneos del mismo número puede contar de menos).
+
+Pendiente de Oscar:
+- Activar "Leaked password protection" en Supabase → Authentication → Attack Protection.
+- Monto de los 8 leads importados (moneda y valor).
+- Decidir si se borra supabase/migrations/20261222_wa_messages.sql de la rama (obsoleta, nunca aplicada).
+
+Revisado y sin cambios (advertencias de diseño, no fallas):
+- Funciones SECURITY DEFINER: validan rol o correo internamente; ninguna es ejecutable por anon.
+- Tablas con RLS sin políticas: bloqueo total para API, no exposición.
+
+Pendiente de prueba real:
+- Embudo, bandeja y webhook con sesión y con un número de WhatsApp conectado.
