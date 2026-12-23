@@ -43,6 +43,39 @@ async function saveMessages(messages) {
     body: JSON.stringify(filas),
   });
   if (!res.ok) throw new Error(`Supabase respondió ${res.status}`);
+  await actualizarConversaciones(messages, url, key);
+}
+
+// Mantiene whatsapp_conversaciones al día: último mensaje y contador de no leídos.
+// El contador se lee y se suma: con poco volumen es suficiente; un lote simultáneo del mismo número podría contar de menos.
+async function actualizarConversaciones(messages, url, key) {
+  const cabeceras = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+  const ultimoPorTelefono = new Map();
+  for (const m of messages) {
+    const previo = ultimoPorTelefono.get(m.from_phone);
+    if (!previo || new Date(m.sent_at) >= new Date(previo.sent_at)) ultimoPorTelefono.set(m.from_phone, m);
+  }
+  for (const [telefono, m] of ultimoPorTelefono) {
+    const actual = await fetch(`${url}/rest/v1/whatsapp_conversaciones?telefono=eq.${encodeURIComponent(telefono)}&select=no_leidos`, { headers: cabeceras });
+    if (!actual.ok) throw new Error(`No se leyó la conversación (${actual.status})`);
+    const [fila] = await actual.json();
+    const noLeidos = (fila?.no_leidos ?? 0) + messages.filter((x) => x.from_phone === telefono).length;
+    const res = await fetch(`${url}/rest/v1/whatsapp_conversaciones?on_conflict=telefono`, {
+      method: 'POST',
+      headers: { ...cabeceras, Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({
+        telefono,
+        nombre: m.from_name,
+        phone_number_id: m.phone_number_id || 'unknown',
+        ultimo_texto: m.body,
+        ultimo_mensaje_at: m.sent_at,
+        ultima_direccion: 'entrante',
+        no_leidos: noLeidos,
+        actualizado_at: new Date().toISOString(),
+      }),
+    });
+    if (!res.ok) throw new Error(`No se actualizó la conversación (${res.status})`);
+  }
 }
 
 export default async function handler(req, res) {
