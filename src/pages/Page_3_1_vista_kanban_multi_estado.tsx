@@ -21,7 +21,8 @@ const COLUMNS = [
     { id: 'prospeccion', name: 'Prospección', colorClass: 'bg-primary-container' },
     { id: 'cualificacion', name: 'Cualificación', colorClass: 'bg-primary' },
     { id: 'propuesta', name: 'Propuesta', colorClass: 'bg-secondary' },
-    { id: 'negociacion', name: 'Negociación', colorClass: 'bg-tertiary' }
+    { id: 'negociacion', name: 'Negociación', colorClass: 'bg-tertiary' },
+    { id: 'ganada', name: 'Ganada', colorClass: 'bg-secondary' }
 ];
 
 const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
@@ -74,11 +75,59 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
         setTotalValue(total);
     };
 
+    const buscarContactos = async (texto: string) => {
+        const q = texto.trim().replace(/[%_,()]/g, '');
+        const { data } = await supabase
+            .from('pensiones_prospectos')
+            .select('id, nombre_completo, alias')
+            .or(`nombre_completo.ilike.%${q}%,alias.ilike.%${q}%`)
+            .limit(6);
+        return (data ?? []) as { id: string; nombre_completo: string | null; alias: string }[];
+    };
+
+    // Contacto opcional: devuelve el id del prospecto elegido o creado, o null si se omite.
+    const elegirContacto = async (): Promise<string | null> => {
+        const texto = prompt('Contacto (opcional). Escribe nombre o alias para ligarlo. Déjalo vacío para no ligarlo ahora:');
+        if (!texto || !texto.trim()) return null;
+        const encontrados = await buscarContactos(texto);
+        if (encontrados.length === 0) {
+            if (!confirm(`No hay contacto con "${texto.trim()}". ¿Crear uno nuevo con ese nombre?`)) return null;
+            const { data, error } = await supabase
+                .from('pensiones_prospectos')
+                .insert([{ nombre_completo: texto.trim(), etapa_embudo: 'nuevo' }])
+                .select('id')
+                .single();
+            if (error || !data) {
+                alert('No se pudo crear el contacto: ' + (error?.message ?? 'sin detalle'));
+                return null;
+            }
+            return data.id as string;
+        }
+        const lista = encontrados.map((c, i) => `${i + 1}. ${c.nombre_completo ?? '(sin nombre)'} · ${c.alias}`).join('\n');
+        const eleccion = prompt(`Coincidencias:\n${lista}\n\nEscribe el número a ligar (vacío = no ligar):`);
+        const elegido = encontrados[Number(eleccion) - 1];
+        return elegido ? elegido.id : null;
+    };
+
+    const ligarContacto = async (lead: Lead) => {
+        const id = await elegirContacto();
+        if (!id) return;
+        const { error } = await supabase.from('leads').update({ prospecto_id: id }).eq('id', lead.id);
+        if (error) {
+            alert('No se pudo ligar el contacto: ' + error.message);
+            return;
+        }
+        const actualizados = leads.map(l => l.id === lead.id ? { ...l, prospecto_id: id } : l);
+        setLeads(actualizados);
+        cargarResultados(actualizados);
+    };
+
     const handleAddLead = async (columnId: string) => {
         const title = prompt('Nombre de la Empresa / Nuevo Trato:');
         if (!title) return;
         const amountInput = prompt('Monto del contrato (Escribe sólo números, ej. 45000):');
         const subtitle = prompt('Descripción Corta del Servicio:');
+        const prospectoId = await elegirContacto();
 
         const { data: userResponse } = await supabase.auth.getUser();
 
@@ -96,7 +145,8 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
             tag_class: 'text-primary bg-primary-fixed',
             energy: Math.floor(Math.random() * (99 - 50 + 1) + 50),
             energy_color: 'text-secondary',
-            user_id: userResponse.user.id
+            user_id: userResponse.user.id,
+            prospecto_id: prospectoId
         };
 
         const { data, error } = await supabase.from('leads').insert([newLead]).select();
@@ -122,6 +172,13 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
     const onDrop = async (e: React.DragEvent, columnId: string) => {
         e.preventDefault();
         if (!draggedLeadId) return;
+
+        const arrastrado = leads.find(l => l.id === draggedLeadId);
+        if (columnId === 'ganada' && arrastrado && !arrastrado.prospecto_id) {
+            alert('Para marcar como ganada, primero liga un contacto a esta oportunidad.');
+            setDraggedLeadId(null);
+            return;
+        }
 
         // Actualización Optimista Visual (Instantáneo para el usuario)
         const updatedLeads = leads.map(lead => lead.id === draggedLeadId ? { ...lead, column_id: columnId } : lead);
@@ -228,6 +285,15 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                                 </div>
                                             );
                                         })()}
+                                        {!lead.prospecto_id && (
+                                            <button
+                                                type="button"
+                                                onClick={() => ligarContacto(lead)}
+                                                className="mb-3 w-full rounded-lg border border-dashed border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-900 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                                            >
+                                                Ligar contacto
+                                            </button>
+                                        )}
                                         <button
                                             type="button"
                                             disabled={!lead.prospecto_id}
