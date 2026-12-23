@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { proximaAccion, siguienteFechaCadencia, validarResultadoLlamada, CADENCIA_DIAS } from './cadencia.js';
+import { proximaAccion, siguienteFechaCadencia, validarResultadoLlamada, CADENCIA_DIAS } from '../cadencia.ts';
 
 const d = (s) => new Date(s);
 const DIA = 24 * 60 * 60 * 1000;
