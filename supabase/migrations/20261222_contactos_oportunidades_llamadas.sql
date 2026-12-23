@@ -1,5 +1,6 @@
 -- Contacto (persona) y oportunidad (traslado o voluntaria) separados.
 -- Resultado de cada llamada o contacto registrado.
+-- Supabase da permisos al rol authenticated sobre tablas nuevas de public.
 -- NO aplicar al proyecto en vivo sin revisión. Probar primero en un proyecto de prueba.
 
 CREATE TABLE IF NOT EXISTS public.contacts (
@@ -17,6 +18,7 @@ CREATE TABLE IF NOT EXISTS public.contacts (
 );
 
 ALTER TABLE public.contacts ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users manage own contacts" ON public.contacts;
 CREATE POLICY "Users manage own contacts" ON public.contacts
     FOR ALL TO authenticated
     USING (auth.uid() = user_id)
@@ -42,6 +44,7 @@ CREATE TABLE IF NOT EXISTS public.call_results (
 );
 
 ALTER TABLE public.call_results ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS "Users manage own call results" ON public.call_results;
 CREATE POLICY "Users manage own call results" ON public.call_results
     FOR ALL TO authenticated
     USING (auth.uid() = user_id)
