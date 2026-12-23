@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { vecesFiltrada } from '../lib/passwordFiltrada';
 
 const Page_registro: React.FC = () => {
     const navigate = useNavigate();
@@ -14,6 +15,12 @@ const Page_registro: React.FC = () => {
         e.preventDefault();
         setErrorMsg('');
         setLoading(true);
+        const veces = await vecesFiltrada(password);
+        if (veces && veces > 0) {
+            setErrorMsg('Esa contraseña apareció en filtraciones de datos. Elegí otra, por favor.');
+            setLoading(false);
+            return;
+        }
         const { error } = await supabase.auth.signUp({
             email,
             password,
