@@ -66,3 +66,8 @@ test('generateAlias sigue funcionando cuando el pool se agota', () => {
 test('maskPayload no modifica números que no son identificadores', () => {
   assert.deepEqual(maskPayload({ n: 3, activo: true }), { n: 3, activo: true });
 });
+
+import { generateInternalCode } from './mask.js';
+test('generateInternalCode tiene el formato CLI-XXXXXXXX', () => {
+  for (let i = 0; i < 50; i++) assert.match(generateInternalCode(), /^CLI-[0-9A-F]{8}$/);
+});

@@ -10,6 +10,14 @@ export const ALIAS_POOL = [
   'Diego', 'Lucía', 'Andrés', 'Valeria', 'Pablo', 'Gabriela', 'Mario', 'Elena',
 ];
 
+// Código interno del contacto (columna alias). Formato CLI-XXXXXXXX, igual que la migración.
+const CODE_CHARS = '0123456789ABCDEF';
+export function generateInternalCode() {
+  let code = 'CLI-';
+  for (let i = 0; i < 8; i++) code += CODE_CHARS[randomInt(CODE_CHARS.length)];
+  return code;
+}
+
 // Genera un alias que no esté en uso. Si el pool se agota, añade un número.
 export function generateAlias(usedAliases = new Set()) {
   const free = ALIAS_POOL.filter((n) => !usedAliases.has(n));
