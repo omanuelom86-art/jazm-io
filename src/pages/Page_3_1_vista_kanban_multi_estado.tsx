@@ -72,7 +72,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
             column_id: columnId,
             tag_text: 'Reciente',
             tag_class: 'text-primary bg-primary-fixed',
-            energy: Math.floor(Math.random() * (99 - 50 + 1) + 50),
+            energy: null,
             energy_color: 'text-secondary',
             user_id: userResponse.user.id
         };

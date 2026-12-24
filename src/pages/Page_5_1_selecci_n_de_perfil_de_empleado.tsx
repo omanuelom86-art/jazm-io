@@ -12,16 +12,17 @@ const Page_5_1_selecci_n_de_perfil_de_empleado: React.FC = () => {
         if (!user) { notify('Debes iniciar sesión real primero.'); return; }
 
         setDeploying(roleName);
-        const newAgent = {
-            name: `Agente de ${roleName}`,
-            role: roleName,
-            status: 'Activo',
-            avatar_icon: roleName.includes('Ventas') ? 'rocket_launch' : (roleName.includes('Soporte') ? 'support_agent' : 'account_tree'),
-            color_class: roleName.includes('Ventas') ? 'border-primary' : (roleName.includes('Soporte') ? 'border-secondary' : 'border-tertiary'),
-            user_id: user.id
-        };
-
-        await supabase.from('ai_agents').insert([newAgent]);
+        // Solo columnas reales de ai_agents: user_id, prompt_base, temperature, model.
+        const { error } = await supabase.from('ai_agents').insert([{
+            user_id: user.id,
+            prompt_base: `Perfil de ${roleName}`,
+            temperature: 0.7,
+        }]);
+        if (error) {
+            setDeploying(null);
+            notify('Error al contratar: ' + error.message);
+            return;
+        }
         setDeploying(null);
         notify(`¡${roleName} contratado exitosamente!`);
         navigate('/3_vista_kanban_multi_estado');

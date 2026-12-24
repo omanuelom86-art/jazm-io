@@ -22,11 +22,15 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
 
     const fetchConnections = async () => {
         setLoading(true);
-        const { data } = await supabase.from('whatsapp_connections').select(`
-            *,
-            ai_agents (name, avatar_icon)
-        `);
-        if (data) setConnections(data);
+        // Tabla real: whatsapp_instances (instance_name, phone_number, qr_status).
+        const { data } = await supabase.from('whatsapp_instances').select('id, instance_name, phone_number, qr_status, created_at').order('created_at', { ascending: false });
+        if (data) setConnections(data.map(row => ({
+            id: row.id,
+            channel: row.instance_name,
+            identifier: row.phone_number,
+            status: row.qr_status,
+            agent_assigned_id: '',
+        })));
         setLoading(false);
     };
 
@@ -39,10 +43,10 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
             return;
         }
 
-        const { error } = await supabase.from('whatsapp_connections').insert([{
-            channel,
-            identifier: ident,
-            status: 'Conectado',
+        const { error } = await supabase.from('whatsapp_instances').insert([{
+            instance_name: channel,
+            phone_number: ident,
+            qr_status: 'pendiente',
             user_id: userResponse.user.id
         }]);
 
@@ -187,7 +191,7 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
                                             </td>
                                             <td className="py-6 px-2 text-right">
                                                 <button type="button" onClick={() => notify('Asignar agente: próximamente.')} className="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">link</button>
-                                                <button type="button" onClick={async () => { await supabase.from('whatsapp_connections').delete().eq('id', conn.id); fetchConnections(); }} className="material-symbols-outlined ml-2 text-slate-400 hover:text-error transition-colors">delete</button>
+                                                <button type="button" onClick={async () => { await supabase.from('whatsapp_instances').delete().eq('id', conn.id); fetchConnections(); }} className="material-symbols-outlined ml-2 text-slate-400 hover:text-error transition-colors">delete</button>
                                             </td>
                                         </tr>
                                     ))}
