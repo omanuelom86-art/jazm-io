@@ -7,12 +7,12 @@ type IslandState = 'idle' | 'welcome' | 'processing' | 'alert' | 'coffee' | 'swi
 
 const DynamicIsland: React.FC = () => {
     const [state, setState] = useState<IslandState>('welcome');
-    const [provider, setProvider] = useState<string>('JAZM.IO');
+
     const [lastBreak, setLastBreak] = useState<number>(Date.now());
 
     useEffect(() => {
-        const unsubscribe = aiEngine.onStatusChange((status, prov) => {
-            setProvider(prov);
+        const unsubscribe = aiEngine.onStatusChange((status) => {
+
             if (status === 'error') setState('alert');
             else if (status === 'switching') setState('switching');
             else setState('idle');
@@ -72,7 +72,7 @@ const DynamicIsland: React.FC = () => {
                     {state === 'idle' && (
                         <motion.div key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
                             <div className="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_8px_rgba(0,109,54,0.8)]" />
-                            <span className="text-white/80 text-[10px] font-black tracking-[0.2em] uppercase leading-none">{provider}</span>
+                            <span className="text-white/80 text-[10px] font-black tracking-[0.2em] uppercase leading-none">Estado IA</span>
                             <Wifi size={12} className="text-white/30 ml-1" />
                         </motion.div>
                     )}

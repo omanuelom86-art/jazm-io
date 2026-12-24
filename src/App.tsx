@@ -19,6 +19,7 @@ const Page_jazm_io_ingreso = lazy(() => import('./pages/Page_jazm_io_ingreso'));
 const Page_registro = lazy(() => import('./pages/Page_registro'));
 const Page_recuperar_password = lazy(() => import('./pages/Page_recuperar_password'));
 const Page_nueva_contrasena = lazy(() => import('./pages/Page_nueva_contrasena'));
+const Page_privacidad = lazy(() => import('./pages/Page_privacidad'));
 
 // Páginas del Dashboard (Lazy Loading)
 const Page_1_1_resumen_de_metas = lazy(() => import('./pages/Page_1_1_resumen_de_metas'));
@@ -43,7 +44,9 @@ const Page_5_1_selecci_n_de_perfil_de_empleado = lazy(() => import('./pages/Page
 const Page_5_2_personalizaci_n_de_caracter_sticas = lazy(() => import('./pages/Page_5_2_personalizaci_n_de_caracter_sticas'));
 const Page_5_3_medici_n_de_kpi_por_empleado_ia = lazy(() => import('./pages/Page_5_3_medici_n_de_kpi_por_empleado_ia'));
 
-const Page_6_1_integraci_n_de_whatsapp_web = lazy(() => import('./pages/Page_6_1_integraci_n_de_whatsapp_web'));
+const Page_conexi_n_de_redes_y_whatsapp = lazy(() => import('./pages/Page_conexi_n_de_redes_y_whatsapp'));
+const Page_1_4_insights_predictivos_ia = lazy(() => import('./pages/Page_1_4_insights_predictivos_ia'));
+const Page_3_4_gesti_n_de_monedas_y_conversi_n = lazy(() => import('./pages/Page_3_4_gesti_n_de_monedas_y_conversi_n'));
 const Page_6_2_panel_de_redes_sociales = lazy(() => import('./pages/Page_6_2_panel_de_redes_sociales'));
 const Page_6_3_reglas_de_ia_para_chats = lazy(() => import('./pages/Page_6_3_reglas_de_ia_para_chats'));
 
@@ -78,6 +81,7 @@ const App: React.FC = () => {
                     <Route path="/registro" element={<Page_registro />} />
                     <Route path="/recuperar_password" element={<Page_recuperar_password />} />
                     <Route path="/nueva_contrasena" element={<Page_nueva_contrasena />} />
+                    <Route path="/privacidad" element={<Page_privacidad />} />
 
                     {/* Rutas Protegidas (Con Sidebar e Isla Dinámica) */}
                     <Route element={<DashboardLayout />}>
@@ -103,7 +107,9 @@ const App: React.FC = () => {
                         <Route path="/52_personalizaci_n_de_caracter_sticas" element={<Page_5_2_personalizaci_n_de_caracter_sticas />} />
                         <Route path="/53_medici_n_de_kpi_por_empleado_ia" element={<Page_5_3_medici_n_de_kpi_por_empleado_ia />} />
 
-                        <Route path="/61_integraci_n_de_whatsapp_web" element={<Page_6_1_integraci_n_de_whatsapp_web />} />
+                        <Route path="/61_integraci_n_de_whatsapp_web" element={<Page_conexi_n_de_redes_y_whatsapp />} />
+                        <Route path="/14_insights_predictivos_ia" element={<Page_1_4_insights_predictivos_ia />} />
+                        <Route path="/34_gesti_n_de_monedas_y_conversi_n" element={<Page_3_4_gesti_n_de_monedas_y_conversi_n />} />
                         <Route path="/62_panel_de_redes_sociales" element={<Page_6_2_panel_de_redes_sociales />} />
                         <Route path="/63_reglas_de_ia_para_chats" element={<Page_6_3_reglas_de_ia_para_chats />} />
 

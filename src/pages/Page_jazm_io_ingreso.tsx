@@ -119,25 +119,6 @@ const Page_jazm_io_ingreso: React.FC = () => {
                                 {!loading && <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>}
                             </button>
                         </form>
-
-                        {/* Alternative Methods */}
-                        <div className="flex flex-col gap-4">
-                            <div className="flex items-center gap-4">
-                                <div className="h-[1px] flex-1 bg-surface-container-high"></div>
-                                <span className="text-xs text-outline font-medium uppercase tracking-widest">O entrar con</span>
-                                <div className="h-[1px] flex-1 bg-surface-container-high"></div>
-                            </div>
-                            <div className="grid grid-cols-2 gap-4">
-                                <button type="button" onClick={() => navigate('/1_dashboard_ia')} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface font-medium text-sm">
-                                    <img alt="" aria-hidden="true" className="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzyl05Ped9nkgoEAHH1lUbtYRJsG9PfxsHQ1EIcm-TeqPDazHClRyCjAvjEjSQ-ov_9WtZBCbzExcNGgqJ2vsAI9T5-5xPVlBYA3GY1qCNN2S_VEBpIglxkkBqT68r_wGTjab4F0KoiIfuGGUXxMFFSqE_iqCYmTC5KgpmX90MkJkgmXO0hzNcdJrqKmYbktYh81vPEgBGEWs88I7gZ2MD_ROAB2i7PpkQavxqEsdB9_XQt9kDkDPft6fOfyzDats2-QuGVXwutFk4" />
-                                    Google
-                                </button>
-                                <button type="button" onClick={() => navigate('/1_dashboard_ia')} className="flex items-center justify-center gap-2 py-3 rounded-xl bg-surface-container-low hover:bg-surface-container-high transition-colors text-on-surface font-medium text-sm">
-                                    <span className="material-symbols-outlined text-xl" aria-hidden="true">ios</span>
-                                    Apple
-                                </button>
-                            </div>
-                        </div>
                     </div>
 
                     {/* Footer Link */}
@@ -151,19 +132,6 @@ const Page_jazm_io_ingreso: React.FC = () => {
             <div className="fixed top-0 left-0 w-full h-full -z-10 overflow-hidden pointer-events-none">
                 <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-primary-fixed/30 blur-[120px] rounded-full"></div>
                 <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary-fixed/20 blur-[100px] rounded-full"></div>
-            </div>
-
-            {/* Feedback Element */}
-            <div className="fixed bottom-8 right-8 flex items-center gap-4">
-                <div className="bg-surface-container-lowest p-3 rounded-2xl shadow-xl flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center">
-                        <span className="material-symbols-outlined text-tertiary-fixed-variant" aria-hidden="true">support_agent</span>
-                    </div>
-                    <div className="flex flex-col">
-                        <span className="text-xs font-bold text-on-surface">¿Necesitas ayuda?</span>
-                        <span className="text-[10px] text-on-surface-variant">Soporte 24/7 disponible</span>
-                    </div>
-                </div>
             </div>
         </div>
     );
