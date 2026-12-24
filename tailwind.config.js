@@ -16,7 +16,7 @@ export default {
                 "background": "#f8f9fa",
                 "surface": "#f8f9fa",
                 "on-surface": "#191c1d",
-                "outline": "#717786",
+                "outline": "#5F6573",
             },
             fontFamily: {
                 headline: ["Manrope", "sans-serif"],

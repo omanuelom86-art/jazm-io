@@ -2,8 +2,8 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import DashboardLayout from './components/DashboardLayout';
+import ErrorBoundary from './components/ErrorBoundary';
 
-// Error Boundary simple para carga de páginas
 const PageLoader = () => (
     <div className="flex h-screen w-screen items-center justify-center bg-surface">
         <div className="flex flex-col items-center gap-4">
@@ -17,6 +17,7 @@ const PageLoader = () => (
 const Page_jazm_io_ingreso = lazy(() => import('./pages/Page_jazm_io_ingreso'));
 const Page_registro = lazy(() => import('./pages/Page_registro'));
 const Page_recuperar_password = lazy(() => import('./pages/Page_recuperar_password'));
+const Page_nueva_contrasena = lazy(() => import('./pages/Page_nueva_contrasena'));
 
 // Páginas del Dashboard (Lazy Loading)
 const Page_1_1_resumen_de_metas = lazy(() => import('./pages/Page_1_1_resumen_de_metas'));
@@ -66,12 +67,14 @@ const Page_11_2_soporte_t_cnico_directo = lazy(() => import('./pages/Page_11_2_s
 const App: React.FC = () => {
     return (
         <Router>
+          <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>
                 <Routes>
                     {/* Ruta de Login (Sin Sidebar) */}
                     <Route path="/jazmio_ingreso" element={<Page_jazm_io_ingreso />} />
                     <Route path="/registro" element={<Page_registro />} />
                     <Route path="/recuperar_password" element={<Page_recuperar_password />} />
+                    <Route path="/nueva_contrasena" element={<Page_nueva_contrasena />} />
 
                     {/* Rutas Protegidas (Con Sidebar e Isla Dinámica) */}
                     <Route element={<DashboardLayout />}>
@@ -128,6 +131,7 @@ const App: React.FC = () => {
                     <Route path="*" element={<div className="p-20 text-center">404 - Pantalla no encontrada</div>} />
                 </Routes>
             </Suspense>
+          </ErrorBoundary>
         </Router>
     );
 };

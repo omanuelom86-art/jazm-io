@@ -3,9 +3,18 @@ import crypto from 'node:crypto';
 // Necesitamos el cuerpo sin parsear para verificar la firma de Meta.
 export const config = { api: { bodyParser: false } };
 
+const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
+
+class BodyTooLarge extends Error {}
+
 async function readRawBody(req) {
   const chunks = [];
-  for await (const chunk of req) chunks.push(chunk);
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > MAX_BODY_BYTES) throw new BodyTooLarge();
+    chunks.push(chunk);
+  }
   return Buffer.concat(chunks);
 }
 
@@ -17,30 +26,51 @@ function signatureValid(rawBody, header, appSecret) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+function tokenValid(given, expected) {
+  if (typeof given !== 'string') return false;
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
 export default async function handler(req, res) {
-  // 1. Verificación GET de Meta (handshake). Sin valor por defecto: si falta la variable, no se acepta nada.
+  // 1. Verificación GET de Meta (handshake). Sin valor por defecto.
   if (req.method === 'GET') {
     const verifyToken = process.env.WHATSAPP_VERIFY_TOKEN;
-    if (!verifyToken) return res.status(500).send('Falta WHATSAPP_VERIFY_TOKEN');
+    if (!verifyToken) {
+      console.error('Configuración incompleta del webhook');
+      return res.status(500).send('Error de configuración');
+    }
 
     const mode = req.query['hub.mode'];
     const token = req.query['hub.verify_token'];
     const challenge = req.query['hub.challenge'];
 
-    if (mode === 'subscribe' && token === verifyToken) {
+    if (mode === 'subscribe' && tokenValid(token, verifyToken)) {
       res.setHeader('Content-Type', 'text/plain');
       return res.status(200).send(String(challenge));
     }
     return res.status(403).send('Token inválido');
   }
 
-  // 2. Recepción POST: valida la firma X-Hub-Signature-256 antes de aceptar nada.
+  // 2. Recepción POST: valida tamaño y firma X-Hub-Signature-256 antes de aceptar nada.
   if (req.method === 'POST') {
     const appSecret = process.env.WHATSAPP_APP_SECRET;
-    if (!appSecret) return res.status(500).send('Falta WHATSAPP_APP_SECRET');
+    if (!appSecret) {
+      console.error('Configuración incompleta del webhook');
+      return res.status(500).send('Error de configuración');
+    }
 
-    const raw = await readRawBody(req);
+    let raw;
+    try {
+      raw = await readRawBody(req);
+    } catch (err) {
+      if (err instanceof BodyTooLarge) return res.status(413).send('Cuerpo demasiado grande');
+      throw err;
+    }
+
     if (!signatureValid(raw, req.headers['x-hub-signature-256'], appSecret)) {
+      console.warn('Webhook rechazado: firma inválida');
       return res.status(401).send('Firma inválida');
     }
 

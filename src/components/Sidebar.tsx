@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { supabase } from '../lib/supabase';
 import {
     ChevronLeft,
     ChevronRight,
@@ -105,6 +106,12 @@ const modules = [
 const Sidebar: React.FC = () => {
     const [collapsed, setCollapsed] = useState(false);
     const [expandedModule, setExpandedModule] = useState<string | null>('1');
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        await supabase.auth.signOut();
+        navigate('/jazmio_ingreso', { replace: true });
+    };
 
     return (
         <aside className={cn(
@@ -114,7 +121,10 @@ const Sidebar: React.FC = () => {
             <div className="p-6 flex items-center justify-between">
                 {!collapsed && <span className="font-headline text-2xl font-black text-primary tracking-tighter">JAZM.IO</span>}
                 <button
+                    type="button"
                     onClick={() => setCollapsed(!collapsed)}
+                    aria-label={collapsed ? 'Expandir menú lateral' : 'Contraer menú lateral'}
+                    aria-expanded={!collapsed}
                     className="p-2 rounded-lg hover:bg-surface transition-colors text-outline"
                 >
                     {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
@@ -125,6 +135,9 @@ const Sidebar: React.FC = () => {
                 {modules.map((mod) => (
                     <div key={mod.id} className="space-y-1">
                         <button
+                            type="button"
+                            aria-expanded={expandedModule === mod.id}
+                            aria-controls={`mod-${mod.id}`}
                             onClick={() => !collapsed && setExpandedModule(expandedModule === mod.id ? null : mod.id)}
                             className={cn(
                                 "w-full flex items-center gap-3 px-3 py-2 rounded-xl transition-all",
@@ -144,7 +157,7 @@ const Sidebar: React.FC = () => {
                         </button>
 
                         {!collapsed && expandedModule === mod.id && (
-                            <div className="ml-9 space-y-1">
+                            <div id={`mod-${mod.id}`} className="ml-9 space-y-1">
                                 {mod.routes.map((route) => (
                                     <NavLink
                                         key={route.path}
@@ -164,16 +177,17 @@ const Sidebar: React.FC = () => {
             </nav>
 
             <div className="p-4 border-t border-outline/10">
-                <NavLink
-                    to="/jazmio_ingreso"
+                <button
+                    type="button"
+                    onClick={handleLogout}
                     className={cn(
-                        "flex items-center gap-3 px-3 py-2 rounded-xl text-outline hover:bg-error/5 hover:text-error transition-all",
+                        "w-full flex items-center gap-3 px-3 py-2 rounded-xl text-outline hover:bg-error/5 hover:text-error transition-all",
                         collapsed && "justify-center"
                     )}
                 >
-                    <span className="material-symbols-outlined">logout</span>
+                    <span className="material-symbols-outlined" aria-hidden="true">logout</span>
                     {!collapsed && <span className="text-sm font-medium">Cerrar Sesión</span>}
-                </NavLink>
+                </button>
             </div>
         </aside>
     );

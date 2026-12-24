@@ -26,8 +26,11 @@ class AIEngine {
         return this.keys[this.currentKeyIndex];
     }
 
-    onStatusChange(callback: (status: APIStatus, provider: string) => void) {
+    onStatusChange(callback: (status: APIStatus, provider: string) => void): () => void {
         this.statusListeners.push(callback);
+        return () => {
+            this.statusListeners = this.statusListeners.filter(cb => cb !== callback);
+        };
     }
 
     private notifyListeners() {
