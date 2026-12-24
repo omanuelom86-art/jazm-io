@@ -13,7 +13,7 @@ const Page_8_1_configuraci_n_de_widget: React.FC = () => {
 </div>
 <div className="flex items-center gap-3 bg-surface-container-lowest p-2 rounded-xl shadow-sm">
 <span className="text-sm font-medium px-3 text-on-surface-variant">Estado del Widget</span>
-<button className="relative inline-flex h-6 w-11 items-center rounded-full bg-secondary">
+<button type="button" className="relative inline-flex h-6 w-11 items-center rounded-full bg-secondary">
 <span className="inline-block h-4 w-4 transform rounded-full bg-white transition translate-x-6"></span>
 </button>
 <span className="text-xs font-bold text-secondary uppercase tracking-wider px-2">Activo</span>
@@ -35,7 +35,7 @@ const Page_8_1_configuraci_n_de_widget: React.FC = () => {
         data-jazm-id="JZ-882-991-AI" 
         async defer&gt;
 &lt;/script&gt;</pre>
-<button className="absolute top-4 right-4 bg-primary-container text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 hover:scale-105 transition-transform">
+<button type="button" className="absolute top-4 right-4 bg-primary-container text-white px-4 py-2 rounded-lg text-xs font-bold flex items-center gap-2 hover:scale-105 transition-transform">
 <span className="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span>
                             Copiar Código
                         </button>
@@ -73,13 +73,13 @@ const Page_8_1_configuraci_n_de_widget: React.FC = () => {
 <div>
 <span className="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4 block">Icono de Acceso</span>
 <div className="flex gap-4">
-<button className="w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30">
+<button type="button" className="w-14 h-14 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/30">
 <span className="material-symbols-outlined text-2xl" data-icon="chat_bubble" data-weight="fill">chat_bubble</span>
 </button>
-<button className="w-14 h-14 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<button type="button" className="w-14 h-14 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
 <span className="material-symbols-outlined text-2xl" data-icon="message">message</span>
 </button>
-<button className="w-14 h-14 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
+<button type="button" className="w-14 h-14 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center hover:bg-surface-container-high transition-colors">
 <span className="material-symbols-outlined text-2xl" data-icon="add_reaction">add_reaction</span>
 </button>
 <div className="w-14 h-14 rounded-full bg-surface-container-low border-2 border-dashed border-outline-variant flex items-center justify-center cursor-pointer hover:border-primary transition-colors">
@@ -98,8 +98,8 @@ const Page_8_1_configuraci_n_de_widget: React.FC = () => {
 <div className="flex justify-between items-start mb-6">
 <h3 className="font-headline text-xl font-bold">Posicionamiento</h3>
 <div className="flex bg-surface-container rounded-lg p-1">
-<button className="px-4 py-1.5 bg-surface-container-lowest rounded-md text-xs font-bold shadow-sm">Bottom-Right</button>
-<button className="px-4 py-1.5 text-on-surface-variant text-xs font-medium hover:text-on-surface transition-colors">Bottom-Left</button>
+<button type="button" className="px-4 py-1.5 bg-surface-container-lowest rounded-md text-xs font-bold shadow-sm">Bottom-Right</button>
+<button type="button" className="px-4 py-1.5 text-on-surface-variant text-xs font-medium hover:text-on-surface transition-colors">Bottom-Left</button>
 </div>
 </div>
 <div className="grid grid-cols-2 gap-8">
@@ -137,10 +137,10 @@ const Page_8_1_configuraci_n_de_widget: React.FC = () => {
 <div className="bg-white/40 backdrop-blur-md rounded-2xl p-12 border border-white/50 flex flex-col items-center text-center">
 <img alt="mockup of a modern website bottom corner showing the chat widget launcher" className="w-full max-w-2xl rounded-2xl shadow-2xl mb-8 grayscale hover:grayscale-0 transition-all duration-700" data-alt="minimalist website interface showing a clean layout with a blue chat bubble widget at the bottom right corner in a studio lighting setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnZihX6YjBIv4cll4x0W4ShTwldhSeJtvcUB4xnA7zFCZ2UttgjhuZFxqVeaeu_v7f1keszTklE1gjGpKGK2ur_o5lVRAIOPYjRiZ1O7zyIzBkpXUqGQORDmWumxUoe__hD4uFvb0DGmOnytCzCJAFdwE1MwXXirbz_RO7nAtbpL07_D5ovBWpiU-yp4g91Upwaid8d0zaebYUrgVXEOtCTzL_LWWj4cH687sryAePjUobYPrSaPFJ3YnbORe0CNU9qOTFnHYka6x9"/>
 <div className="flex gap-4">
-<button className="bg-surface-container-highest text-on-surface px-8 py-3 rounded-full font-bold transition-all hover:bg-surface-dim">
+<button type="button" className="bg-surface-container-highest text-on-surface px-8 py-3 rounded-full font-bold transition-all hover:bg-surface-dim">
                                 Cancelar Cambios
                             </button>
-<button className="bg-primary text-white px-12 py-3 rounded-full font-bold shadow-xl shadow-primary/30 transition-transform active:scale-95">
+<button type="button" className="bg-primary text-white px-12 py-3 rounded-full font-bold shadow-xl shadow-primary/30 transition-transform active:scale-95">
                                 Publicar Configuración
                             </button>
 </div>

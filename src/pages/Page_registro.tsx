@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { notify } from '../lib/ui';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
@@ -9,6 +10,7 @@ const Page_registro: React.FC = () => {
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [errorMsg, setErrorMsg] = useState('');
+    const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
 
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -23,7 +25,7 @@ const Page_registro: React.FC = () => {
             setErrorMsg(error.message);
             setLoading(false);
         } else {
-            alert('¡Registro exitoso! Ya puedes iniciar sesión.');
+            notify('¡Registro exitoso! Ya puedes iniciar sesión.');
             navigate('/jazmio_ingreso');
         }
     };
@@ -103,7 +105,11 @@ const Page_registro: React.FC = () => {
                             </div>
 
                             {/* Primary CTA */}
-                            <button disabled={loading} className="mt-4 disabled:opacity-50 bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.01] active:scale-[0.98] transition-all flex justify-center items-center gap-3" type="submit">
+                            <label className="flex items-start gap-3 text-sm text-on-surface-variant">
+                                <input type="checkbox" required checked={acceptedPrivacy} onChange={e => setAcceptedPrivacy(e.target.checked)} className="mt-1 rounded-md border-outline-variant text-primary focus:ring-primary" />
+                                <span>Acepto la <a href="/privacidad" className="font-semibold text-primary underline">política de privacidad</a> y el tratamiento de mis datos conforme a la Ley 8968 de Costa Rica.</span>
+                            </label>
+                            <button disabled={loading || !acceptedPrivacy} className="mt-4 disabled:opacity-50 bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.01] active:scale-[0.98] transition-all flex justify-center items-center gap-3" type="submit">
                                 <span>{loading ? 'Registrando...' : 'Registrarse'}</span>
                                 {!loading && <span className="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>}
                             </button>

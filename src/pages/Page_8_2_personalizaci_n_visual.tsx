@@ -27,7 +27,7 @@ const Page_8_2_personalizaci_n_visual: React.FC = () => {
 <div className="flex-1">
 <h3 className="font-bold text-on-surface">Logotipo del Widget</h3>
 <p className="text-sm text-on-surface-variant mb-4">Se mostrará en la cabecera de la ventana de chat. Formatos PNG, SVG.</p>
-<button className="px-4 py-2 rounded-lg bg-surface-container-highest text-sm font-bold hover:bg-outline-variant/20 transition-all">Seleccionar Archivo</button>
+<button type="button" className="px-4 py-2 rounded-lg bg-surface-container-highest text-sm font-bold hover:bg-outline-variant/20 transition-all">Seleccionar Archivo</button>
 </div>
 </div>
 {/*  Color Pickers  */}
@@ -134,8 +134,8 @@ const Page_8_2_personalizaci_n_visual: React.FC = () => {
 </div>
 </section>
 <div className="flex justify-end gap-4 pb-12">
-<button className="px-8 py-3 rounded-xl font-bold text-on-surface-variant hover:bg-surface-container-high transition-colors">Descartar</button>
-<button className="px-10 py-3 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/25 hover:scale-105 transition-transform">Guardar Cambios</button>
+<button type="button" className="px-8 py-3 rounded-xl font-bold text-on-surface-variant hover:bg-surface-container-high transition-colors">Descartar</button>
+<button type="button" className="px-10 py-3 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/25 hover:scale-105 transition-transform">Guardar Cambios</button>
 </div>
 </div>
 {/*  Live Preview (Column 8-12)  */}

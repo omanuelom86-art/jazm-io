@@ -23,9 +23,9 @@ const Page_11_1_documentaci_n_y_tutoriales: React.FC = () => {
 </div>
 <div className="mt-6 flex flex-wrap justify-center gap-2">
 <span className="text-sm text-slate-500 mr-2 self-center">Tendencias:</span>
-<button className="bg-surface-container-high px-4 py-1.5 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary transition-all">Integrar WhatsApp</button>
-<button className="bg-surface-container-high px-4 py-1.5 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary transition-all">Crear Agente IA</button>
-<button className="bg-surface-container-high px-4 py-1.5 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary transition-all">Automatizar Embudos</button>
+<button type="button" className="bg-surface-container-high px-4 py-1.5 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary transition-all">Integrar WhatsApp</button>
+<button type="button" className="bg-surface-container-high px-4 py-1.5 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary transition-all">Crear Agente IA</button>
+<button type="button" className="bg-surface-container-high px-4 py-1.5 rounded-full text-sm font-medium hover:bg-primary/10 hover:text-primary transition-all">Automatizar Embudos</button>
 </div>
 </section>
 {/*  Bento Grid Categories  */}
@@ -39,9 +39,9 @@ const Page_11_1_documentaci_n_y_tutoriales: React.FC = () => {
 <h3 className="text-2xl font-bold mb-2">CRM Gestión</h3>
 <p className="text-slate-600 text-sm mb-6">Aprende a gestionar tus contactos, pipeline de ventas y etiquetas personalizadas.</p>
 </div>
-<a className="text-primary font-bold flex items-center group-hover:translate-x-2 transition-transform" href="#">
+<button type="button" className="text-primary font-bold flex items-center group-hover:translate-x-2 transition-transform" >
                     Explorar guías <span className="material-symbols-outlined ml-1" data-icon="chevron_right">chevron_right</span>
-</a>
+</button>
 </div>
 {/*  Agentes IA Card (Highlight)  */}
 <div className="md:col-span-2 bg-gradient-to-br from-primary to-primary-container p-8 rounded-xl text-white relative overflow-hidden flex flex-col justify-between">
@@ -51,7 +51,7 @@ const Page_11_1_documentaci_n_y_tutoriales: React.FC = () => {
 <p className="text-blue-50 max-w-md">Domina la creación de clones digitales entrenados con tu conocimiento para atención 24/7.</p>
 </div>
 <div className="mt-8 relative z-10">
-<button className="bg-white text-primary px-6 py-3 rounded-xl font-bold active:scale-95 transition-transform">Configurar mi primer Agente</button>
+<button type="button" className="bg-white text-primary px-6 py-3 rounded-xl font-bold active:scale-95 transition-transform">Configurar mi primer Agente</button>
 </div>
 {/*  Abstract visual element  */}
 <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
@@ -94,7 +94,7 @@ const Page_11_1_documentaci_n_y_tutoriales: React.FC = () => {
 <h2 className="text-3xl font-extrabold tracking-tight">Tutoriales Destacados</h2>
 <p className="text-slate-500">Aprende visualmente con nuestras guías paso a paso.</p>
 </div>
-<button className="text-primary font-bold flex items-center hover:underline">
+<button type="button" className="text-primary font-bold flex items-center hover:underline">
                     Ver todos los videos <span className="material-symbols-outlined ml-1" data-icon="open_in_new">open_in_new</span>
 </button>
 </div>
@@ -164,8 +164,8 @@ const Page_11_1_documentaci_n_y_tutoriales: React.FC = () => {
 <p className="text-slate-600 max-w-lg">Nuestro equipo de soporte está disponible 24/7 para ayudarte con cualquier configuración técnica o duda sobre tu cuenta.</p>
 </div>
 <div className="flex space-x-4">
-<button className="px-8 py-4 border-2 border-primary text-primary rounded-xl font-bold hover:bg-primary/5 transition-colors">Chat en Vivo</button>
-<button className="px-8 py-4 bg-primary text-white rounded-xl font-bold shadow-lg shadow-blue-500/20 active:scale-95 transition-transform">Abrir Ticket</button>
+<button type="button" className="px-8 py-4 border-2 border-primary text-primary rounded-xl font-bold hover:bg-primary/5 transition-colors">Chat en Vivo</button>
+<button type="button" className="px-8 py-4 bg-primary text-white rounded-xl font-bold shadow-lg shadow-blue-500/20 active:scale-95 transition-transform">Abrir Ticket</button>
 </div>
 </section>
 

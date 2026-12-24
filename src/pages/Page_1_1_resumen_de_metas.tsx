@@ -107,7 +107,7 @@ const Page_1_1_resumen_de_metas: React.FC = () => {
 <div>
 <h4 className="text-lg font-bold text-on-surface mb-2">Análisis Predictivo de Jazmín</h4>
 <p className="text-on-surface-variant text-sm leading-relaxed mb-4 italic">"Basado en el volumen actual de leads calificados, proyectamos un cierre trimestral de <strong>$2.1M</strong>. Sugiero enfocar los agentes en el segmento 'Enterprise' para maximizar el ROI."</p>
-<button className="text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+<button type="button" className="text-primary font-bold text-sm flex items-center gap-1 hover:gap-2 transition-all">
                             Ver detalles de proyección <span className="material-symbols-outlined text-sm">arrow_forward</span>
 </button>
 </div>

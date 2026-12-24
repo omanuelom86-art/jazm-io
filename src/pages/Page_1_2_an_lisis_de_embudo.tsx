@@ -163,7 +163,7 @@ const Page_1_2_an_lisis_de_embudo: React.FC = () => {
 <h3 className="text-xl headline font-bold text-on-surface">Detalle de Operaciones Recientes</h3>
 <div className="flex items-center bg-surface-container p-1 rounded-full w-full md:w-auto">
 <input className="bg-transparent border-0 focus:ring-0 text-sm px-4 py-1 w-full md:w-64" placeholder="Buscar transacción..." type="text"/>
-<button className="bg-primary text-white p-2 rounded-full flex items-center justify-center">
+<button aria-label="Buscar" type="button" className="bg-primary text-white p-2 rounded-full flex items-center justify-center">
 <span className="material-symbols-outlined text-[18px]">search</span>
 </button>
 </div>
@@ -198,7 +198,7 @@ const Page_1_2_an_lisis_de_embudo: React.FC = () => {
 </td>
 <td className="py-4 px-4 text-on-surface-variant">Hace 2 horas</td>
 <td className="py-4 px-4 text-right">
-<button className="text-slate-400 hover:text-primary transition-colors">
+<button aria-label="Más opciones" type="button" className="text-slate-400 hover:text-primary transition-colors">
 <span className="material-symbols-outlined">more_vert</span>
 </button>
 </td>
@@ -220,7 +220,7 @@ const Page_1_2_an_lisis_de_embudo: React.FC = () => {
 </td>
 <td className="py-4 px-4 border-t-0 text-on-surface-variant">Hace 5 horas</td>
 <td className="py-4 px-4 border-t-0 text-right">
-<button className="text-slate-400 hover:text-primary transition-colors">
+<button aria-label="Más opciones" type="button" className="text-slate-400 hover:text-primary transition-colors">
 <span className="material-symbols-outlined">more_vert</span>
 </button>
 </td>
@@ -242,7 +242,7 @@ const Page_1_2_an_lisis_de_embudo: React.FC = () => {
 </td>
 <td className="py-4 px-4 border-t-0 text-on-surface-variant">Ayer, 16:45</td>
 <td className="py-4 px-4 border-t-0 text-right">
-<button className="text-slate-400 hover:text-primary transition-colors">
+<button aria-label="Más opciones" type="button" className="text-slate-400 hover:text-primary transition-colors">
 <span className="material-symbols-outlined">more_vert</span>
 </button>
 </td>
@@ -255,19 +255,19 @@ const Page_1_2_an_lisis_de_embudo: React.FC = () => {
 </div>
 {/*  Mobile Bottom Nav  */}
 <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-slate-50/90 backdrop-blur-lg px-8 py-4 flex justify-between items-center z-50 border-0 shadow-[0_-10px_30px_rgba(0,97,144,0.05)]">
-<button className="flex flex-col items-center gap-1 text-sky-700 font-bold">
+<button type="button" className="flex flex-col items-center gap-1 text-sky-700 font-bold">
 <span className="material-symbols-outlined">dashboard</span>
 <span className="text-[10px]">Panel</span>
 </button>
-<button className="flex flex-col items-center gap-1 text-slate-500">
+<button type="button" className="flex flex-col items-center gap-1 text-slate-500">
 <span className="material-symbols-outlined">groups</span>
 <span className="text-[10px]">CRM</span>
 </button>
-<button className="flex flex-col items-center gap-1 text-slate-500">
+<button type="button" className="flex flex-col items-center gap-1 text-slate-500">
 <span className="material-symbols-outlined">smart_toy</span>
 <span className="text-[10px]">Agentes</span>
 </button>
-<button className="flex flex-col items-center gap-1 text-slate-500">
+<button type="button" className="flex flex-col items-center gap-1 text-slate-500">
 <span className="material-symbols-outlined">admin_panel_settings</span>
 <span className="text-[10px]">Admin</span>
 </button>

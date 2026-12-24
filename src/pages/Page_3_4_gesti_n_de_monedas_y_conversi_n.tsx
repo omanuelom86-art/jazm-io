@@ -80,7 +80,7 @@ const Page_3_4_gesti_n_de_monedas_y_conversi_n: React.FC = () => {
                                     <h3 className="font-headline font-bold text-xl mb-1">Seguimiento de Tasas</h3>
                                     <p className="text-sm text-on-surface-variant">Referencia actual del mercado (Actualizado hace 5m)</p>
                                 </div>
-                                <button className="flex items-center gap-2 text-primary font-bold text-sm hover:bg-surface-container-low px-4 py-2 rounded-lg transition-colors">
+                                <button type="button" className="flex items-center gap-2 text-primary font-bold text-sm hover:bg-surface-container-low px-4 py-2 rounded-lg transition-colors">
                                     <span className="material-symbols-outlined text-sm">sync</span>
                                     Actualizar ahora
                                 </button>
@@ -136,7 +136,7 @@ const Page_3_4_gesti_n_de_monedas_y_conversi_n: React.FC = () => {
                             <span className="material-symbols-outlined text-secondary-fixed mb-4 block" style={{ fontVariationSettings: '\'FILL\' 1' }}>auto_awesome</span>
                             <h4 className="font-headline font-bold text-lg mb-2">Ether Insight</h4>
                             <p className="text-sm text-primary-fixed/80 leading-relaxed mb-6">Hemos detectado una volatilidad del 2.4% en el par MXN/USD esta semana. Recomendamos fijar tasas de conversión para tus proyecciones del Q4.</p>
-                            <button className="w-full bg-white text-primary font-bold py-3 rounded-xl shadow-xl shadow-black/20 text-sm hover:bg-primary-fixed transition-colors">
+                            <button type="button" className="w-full bg-white text-primary font-bold py-3 rounded-xl shadow-xl shadow-black/20 text-sm hover:bg-primary-fixed transition-colors">
                                 Optimizar Proyecciones
                             </button>
                         </div>
@@ -171,10 +171,10 @@ const Page_3_4_gesti_n_de_monedas_y_conversi_n: React.FC = () => {
                     </aside>
                 </div>
                 <footer className="mt-12 flex justify-end gap-4">
-                    <button className="px-8 py-4 font-bold text-primary hover:bg-surface-container-high rounded-xl transition-all">
+                    <button type="button" className="px-8 py-4 font-bold text-primary hover:bg-surface-container-high rounded-xl transition-all">
                         Descartar Cambios
                     </button>
-                    <button className="px-8 py-4 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                    <button type="button" className="px-8 py-4 bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
                         Guardar Configuración
                     </button>
                 </footer>

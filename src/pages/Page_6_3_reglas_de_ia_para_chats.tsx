@@ -24,10 +24,10 @@ const Page_6_3_reglas_de_ia_para_chats: React.FC = () => {
                     <div className="flex-1 bg-surface-container-high rounded-xl p-6 relative">
                         <textarea className="w-full bg-transparent border-none focus:ring-0 text-on-surface leading-relaxed resize-none min-h-[160px]" placeholder="Escribe el guion aquí...">¡Hola! 👋 Soy Jazm, tu asistente virtual en JAZM.IO. He recibido tu mensaje y estoy aquí para ayudarte de inmediato. ¿En qué puedo apoyarte hoy?</textarea>
                         <div className="absolute bottom-4 right-4 flex gap-2">
-                            <button className="p-2 bg-surface-container-lowest rounded-lg hover:bg-slate-100 transition-colors shadow-sm">
+                            <button type="button" className="p-2 bg-surface-container-lowest rounded-lg hover:bg-slate-100 transition-colors shadow-sm">
                                 <span className="material-symbols-outlined text-sm">magic_button</span>
                             </button>
-                            <button className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg shadow-md">
+                            <button type="button" className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg shadow-md">
                                 Guardar Script
                             </button>
                         </div>
@@ -59,7 +59,7 @@ const Page_6_3_reglas_de_ia_para_chats: React.FC = () => {
                             <span className="text-sm font-medium text-slate-600">Domingo</span>
                             <span className="text-sm font-bold text-slate-400">Cerrado</span>
                         </div>
-                        <button className="w-full mt-4 py-3 text-xs font-bold text-primary hover:bg-sky-50 rounded-xl transition-all uppercase tracking-widest">
+                        <button type="button" className="w-full mt-4 py-3 text-xs font-bold text-primary hover:bg-sky-50 rounded-xl transition-all uppercase tracking-widest">
                             Editar Calendario
                         </button>
                     </div>
@@ -73,7 +73,7 @@ const Page_6_3_reglas_de_ia_para_chats: React.FC = () => {
                             </div>
                             <h2 className="text-lg font-bold text-on-surface">Palabras Clave</h2>
                         </div>
-                        <button className="text-primary hover:bg-sky-50 p-2 rounded-full transition-colors">
+                        <button aria-label="Agregar" type="button" className="text-primary hover:bg-sky-50 p-2 rounded-full transition-colors">
                             <span className="material-symbols-outlined">add</span>
                         </button>
                     </div>
@@ -150,7 +150,7 @@ const Page_6_3_reglas_de_ia_para_chats: React.FC = () => {
                     <div className="relative z-10 max-w-sm">
                         <h2 className="text-3xl font-extrabold mb-4 leading-tight">Optimización con IA Generativa</h2>
                         <p className="text-slate-300 mb-6 text-sm leading-relaxed">Nuestra IA ahora entiende el contexto emocional del cliente. Activa el modo de 'Empatía Mejorada' para respuestas más humanas y efectivas.</p>
-                        <button className="px-8 py-3 bg-white text-slate-900 rounded-xl font-bold text-sm shadow-xl hover:scale-105 transition-transform">
+                        <button type="button" className="px-8 py-3 bg-white text-slate-900 rounded-xl font-bold text-sm shadow-xl hover:scale-105 transition-transform">
                             Explorar Funciones
                         </button>
                     </div>

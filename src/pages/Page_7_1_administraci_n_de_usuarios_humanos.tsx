@@ -29,13 +29,13 @@ const Page_7_1_administraci_n_de_usuarios_humanos: React.FC = () => {
 </div>
 <div className="flex gap-3">
 <div className="group relative">
-<button className="bg-surface-container-low hover:bg-surface-container-high transition-colors px-6 py-3 rounded-2xl flex items-center gap-2 text-sm font-semibold">
+<button type="button" className="bg-surface-container-low hover:bg-surface-container-high transition-colors px-6 py-3 rounded-2xl flex items-center gap-2 text-sm font-semibold">
 <span className="material-symbols-outlined text-sm">filter_alt</span>
                         Rol: Todos
                     </button>
 </div>
 <div className="group relative">
-<button className="bg-surface-container-low hover:bg-surface-container-high transition-colors px-6 py-3 rounded-2xl flex items-center gap-2 text-sm font-semibold">
+<button type="button" className="bg-surface-container-low hover:bg-surface-container-high transition-colors px-6 py-3 rounded-2xl flex items-center gap-2 text-sm font-semibold">
 <span className="material-symbols-outlined text-sm">radio_button_checked</span>
                         Estado: Activo
                     </button>
@@ -78,7 +78,7 @@ const Page_7_1_administraci_n_de_usuarios_humanos: React.FC = () => {
 </td>
 <td className="px-8 py-4 text-sm text-on-surface-variant font-medium">Hace 12 min</td>
 <td className="px-8 py-4 text-right">
-<button className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
+<button aria-label="Más opciones" type="button" className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
 <span className="material-symbols-outlined">more_horiz</span>
 </button>
 </td>
@@ -105,7 +105,7 @@ const Page_7_1_administraci_n_de_usuarios_humanos: React.FC = () => {
 </td>
 <td className="px-8 py-4 text-sm text-on-surface-variant font-medium">Ayer, 18:30</td>
 <td className="px-8 py-4 text-right">
-<button className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
+<button aria-label="Más opciones" type="button" className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
 <span className="material-symbols-outlined">more_horiz</span>
 </button>
 </td>
@@ -132,7 +132,7 @@ const Page_7_1_administraci_n_de_usuarios_humanos: React.FC = () => {
 </td>
 <td className="px-8 py-4 text-sm text-on-surface-variant font-medium">Hace 3 semanas</td>
 <td className="px-8 py-4 text-right">
-<button className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
+<button aria-label="Más opciones" type="button" className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
 <span className="material-symbols-outlined">more_horiz</span>
 </button>
 </td>
@@ -159,7 +159,7 @@ const Page_7_1_administraci_n_de_usuarios_humanos: React.FC = () => {
 </td>
 <td className="px-8 py-4 text-sm text-on-surface-variant font-medium">Hoy, 09:15</td>
 <td className="px-8 py-4 text-right">
-<button className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
+<button aria-label="Más opciones" type="button" className="p-2 rounded-full hover:bg-surface-container-high text-outline-variant hover:text-on-surface transition-all">
 <span className="material-symbols-outlined">more_horiz</span>
 </button>
 </td>
@@ -170,13 +170,13 @@ const Page_7_1_administraci_n_de_usuarios_humanos: React.FC = () => {
 <div className="px-8 py-6 bg-surface-container-low/20 flex items-center justify-between border-t border-surface-container-low">
 <span className="text-xs font-semibold text-on-surface-variant">Mostrando 4 de 24 miembros</span>
 <div className="flex items-center gap-2">
-<button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<button aria-label="Anterior" type="button" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
 <span className="material-symbols-outlined text-sm">chevron_left</span>
 </button>
-<button className="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-white text-xs font-bold">1</button>
-<button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-xs font-bold">2</button>
-<button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-xs font-bold">3</button>
-<button className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
+<button type="button" className="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-white text-xs font-bold">1</button>
+<button type="button" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-xs font-bold">2</button>
+<button type="button" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high text-xs font-bold">3</button>
+<button aria-label="Siguiente" type="button" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors">
 <span className="material-symbols-outlined text-sm">chevron_right</span>
 </button>
 </div>
@@ -195,7 +195,7 @@ const Page_7_1_administraci_n_de_usuarios_humanos: React.FC = () => {
                     Detectamos 3 invitaciones pendientes enviadas hace más de 72h. ¿Deseas reenviar los correos de acceso?
                 </p>
 <div className="mt-6 flex items-center justify-between">
-<button className="text-xs font-black uppercase text-secondary hover:underline">Gestionar</button>
+<button type="button" className="text-xs font-black uppercase text-secondary hover:underline">Gestionar</button>
 <span className="text-[10px] text-surface/30">Justo ahora</span>
 </div>
 </div>

@@ -45,10 +45,10 @@ const Page_2_3_campos_y_etiquetas: React.FC = () => {
 </div>
 </div>
 <div className="flex gap-2">
-<button className="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<button aria-label="Editar" type="button" className="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
 <span className="material-symbols-outlined text-[20px]">edit</span>
 </button>
-<button className="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
+<button aria-label="Eliminar" type="button" className="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
 <span className="material-symbols-outlined text-[20px]">delete</span>
 </button>
 </div>
@@ -76,10 +76,10 @@ const Page_2_3_campos_y_etiquetas: React.FC = () => {
 </div>
 </div>
 <div className="flex gap-2">
-<button className="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<button aria-label="Editar" type="button" className="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
 <span className="material-symbols-outlined text-[20px]">edit</span>
 </button>
-<button className="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
+<button aria-label="Eliminar" type="button" className="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
 <span className="material-symbols-outlined text-[20px]">delete</span>
 </button>
 </div>
@@ -107,10 +107,10 @@ const Page_2_3_campos_y_etiquetas: React.FC = () => {
 </div>
 </div>
 <div className="flex gap-2">
-<button className="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
+<button aria-label="Editar" type="button" className="p-2 hover:bg-surface-container rounded-lg text-on-surface-variant transition-colors">
 <span className="material-symbols-outlined text-[20px]">edit</span>
 </button>
-<button className="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
+<button aria-label="Eliminar" type="button" className="p-2 hover:bg-error-container/20 rounded-lg text-error transition-colors">
 <span className="material-symbols-outlined text-[20px]">delete</span>
 </button>
 </div>
@@ -134,7 +134,7 @@ const Page_2_3_campos_y_etiquetas: React.FC = () => {
 <div className="space-y-4">
 <div className="relative">
 <input className="w-full bg-white border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/20 shadow-sm" placeholder="Buscar o crear etiqueta..." type="text"/>
-<button className="absolute right-2 top-2 p-1.5 bg-primary text-white rounded-lg">
+<button aria-label="Agregar" type="button" className="absolute right-2 top-2 p-1.5 bg-primary text-white rounded-lg">
 <span className="material-symbols-outlined text-[18px]">add</span>
 </button>
 </div>
@@ -142,22 +142,22 @@ const Page_2_3_campos_y_etiquetas: React.FC = () => {
 <span className="px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold flex items-center gap-1.5">
 <span className="w-2 h-2 rounded-full bg-secondary"></span>
                                 Prioridad Alta
-                                <button className="hover:bg-on-secondary-container/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
+                                <button aria-label="Cerrar" type="button" className="hover:bg-on-secondary-container/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
 </span>
 <span className="px-3 py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-xs font-bold flex items-center gap-1.5">
 <span className="w-2 h-2 rounded-full bg-tertiary"></span>
                                 Re-marketing
-                                <button className="hover:bg-tertiary/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
+                                <button aria-label="Cerrar" type="button" className="hover:bg-tertiary/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
 </span>
 <span className="px-3 py-1.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold flex items-center gap-1.5">
 <span className="w-2 h-2 rounded-full bg-sky-600"></span>
                                 Nuevo Lead
-                                <button className="hover:bg-sky-600/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
+                                <button aria-label="Cerrar" type="button" className="hover:bg-sky-600/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
 </span>
 <span className="px-3 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant text-xs font-bold flex items-center gap-1.5">
 <span className="w-2 h-2 rounded-full bg-outline"></span>
                                 Inactivo
-                                <button className="hover:bg-outline/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
+                                <button aria-label="Cerrar" type="button" className="hover:bg-outline/10 rounded-full p-0.5"><span className="material-symbols-outlined text-[14px]">close</span></button>
 </span>
 </div>
 </div>
@@ -173,7 +173,7 @@ const Page_2_3_campos_y_etiquetas: React.FC = () => {
 <p className="text-slate-300 text-sm leading-relaxed mb-4 italic">
                             "He notado que segmentas mucho por presupuesto. ¿Te gustaría que cree una etiqueta automática de 'Ballena' para leads con +50k USD?"
                         </p>
-<button className="w-full py-2 bg-sky-600 hover:bg-sky-500 rounded-lg text-xs font-bold transition-all">
+<button type="button" className="w-full py-2 bg-sky-600 hover:bg-sky-500 rounded-lg text-xs font-bold transition-all">
                             Implementar Sugerencia
                         </button>
 </div>

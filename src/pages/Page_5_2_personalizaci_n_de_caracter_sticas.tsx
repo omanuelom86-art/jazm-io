@@ -88,7 +88,7 @@ const Page_5_2_personalizaci_n_de_caracter_sticas: React.FC = () => {
 </div>
 <h3 className="font-headline text-xl font-bold">Base de Conocimientos</h3>
 </div>
-<button className="bg-primary text-on-primary text-xs font-bold px-5 py-2.5 rounded-full hover:scale-105 transition-all shadow-lg shadow-primary/20">
+<button type="button" className="bg-primary text-on-primary text-xs font-bold px-5 py-2.5 rounded-full hover:scale-105 transition-all shadow-lg shadow-primary/20">
                             Subir Archivos
                         </button>
 </div>
@@ -167,10 +167,10 @@ const Page_5_2_personalizaci_n_de_caracter_sticas: React.FC = () => {
 </div>
 {/*  Footer Actions  */}
 <div className="mt-12 flex justify-end items-center gap-4">
-<button className="px-8 py-4 font-headline font-bold text-on-surface-variant hover:text-on-surface transition-colors">
+<button type="button" className="px-8 py-4 font-headline font-bold text-on-surface-variant hover:text-on-surface transition-colors">
                     Descartar Cambios
                 </button>
-<button className="px-10 py-4 bg-primary text-on-primary rounded-2xl font-headline font-bold shadow-xl shadow-primary/30 hover:scale-105 active:scale-95 transition-all">
+<button type="button" className="px-10 py-4 bg-primary text-on-primary rounded-2xl font-headline font-bold shadow-xl shadow-primary/30 hover:scale-105 active:scale-95 transition-all">
                     Guardar Configuración
                 </button>
 </div>

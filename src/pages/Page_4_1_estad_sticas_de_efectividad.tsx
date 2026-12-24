@@ -16,7 +16,7 @@ const Page_4_1_estad_sticas_de_efectividad: React.FC = () => {
 <span className="material-symbols-outlined text-lg">calendar_today</span>
                         Últimos 30 días
                     </div>
-<button className="bg-primary hover:bg-primary-container text-on-primary px-6 py-2 rounded-xl font-bold transition-all shadow-lg shadow-primary/20 flex items-center gap-2">
+<button type="button" className="bg-primary hover:bg-primary-container text-on-primary px-6 py-2 rounded-xl font-bold transition-all shadow-lg shadow-primary/20 flex items-center gap-2">
 <span className="material-symbols-outlined">download</span>
                         Exportar Informe
                     </button>
@@ -177,7 +177,7 @@ const Page_4_1_estad_sticas_de_efectividad: React.FC = () => {
 <div className="mt-8">
 <img alt="Dashboard Analytics" className="w-full h-32 object-cover rounded-xl opacity-60 mix-blend-multiply grayscale hover:grayscale-0 transition-all cursor-pointer" data-alt="close-up of digital dashboard screen showing colorful data visualizations and analytics with soft bokeh lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfDKa4A7ATmipbmsp0sMBKPOD7yPFOIIyCl3WqSB6F-gjrhfYbmuASL-igdHa1ULVJJxSoorE2jGgHWBBYyUDDPLsDvVFu1vhieJI96SLQu-vsBHqJWwUTHpottJ0DqsjTSilmlM7Ab4v-ZljBKlFl4v2R1IZI23fyOB5x4bhhyq6UkDASMXuaAFke2OlS05k99VYlAPh_FtMwsxlF-dajydZ-6e4ifVee9wKZwfg6Ag_hYRlQva9kUf9shepzGSjmeDXSC8gPh_ux"/>
 </div>
-<button className="w-full mt-6 py-3 border border-outline-variant/30 text-on-surface-variant font-bold text-sm rounded-xl hover:bg-surface-container-highest transition-colors">
+<button type="button" className="w-full mt-6 py-3 border border-outline-variant/30 text-on-surface-variant font-bold text-sm rounded-xl hover:bg-surface-container-highest transition-colors">
                         Ver Todos los Agentes
                     </button>
 </div>

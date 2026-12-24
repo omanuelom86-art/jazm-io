@@ -28,7 +28,7 @@ const Page_2_2_gesti_n_de_fichas_y_expedientes: React.FC = () => {
 </div>
 <div className="flex gap-2">
 <span className="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-semibold">Perfil Activo</span>
-<button className="p-2 bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors">
+<button aria-label="Editar" type="button" className="p-2 bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors">
 <span className="material-symbols-outlined text-sm">edit</span>
 </button>
 </div>
@@ -37,7 +37,7 @@ const Page_2_2_gesti_n_de_fichas_y_expedientes: React.FC = () => {
 <div className="space-y-4">
 {/*  Section: Personal Info  */}
 <div className="group border-b border-outline-variant/10 pb-4">
-<button className="w-full flex items-center justify-between py-2 text-left">
+<button type="button" className="w-full flex items-center justify-between py-2 text-left">
 <div className="flex items-center gap-3">
 <span className="material-symbols-outlined text-primary">person</span>
 <span className="font-semibold text-on-surface">Información Personal</span>
@@ -57,7 +57,7 @@ const Page_2_2_gesti_n_de_fichas_y_expedientes: React.FC = () => {
 </div>
 {/*  Section: Commercial Data  */}
 <div className="group border-b border-outline-variant/10 pb-4">
-<button className="w-full flex items-center justify-between py-2 text-left">
+<button type="button" className="w-full flex items-center justify-between py-2 text-left">
 <div className="flex items-center gap-3">
 <span className="material-symbols-outlined text-primary">analytics</span>
 <span className="font-semibold text-on-surface">Datos Comerciales</span>
@@ -85,7 +85,7 @@ const Page_2_2_gesti_n_de_fichas_y_expedientes: React.FC = () => {
 </div>
 {/*  Section: History  */}
 <div className="group pb-2">
-<button className="w-full flex items-center justify-between py-2 text-left">
+<button type="button" className="w-full flex items-center justify-between py-2 text-left">
 <div className="flex items-center gap-3">
 <span className="material-symbols-outlined text-primary">history</span>
 <span className="font-semibold text-on-surface">Historial de Interacciones</span>
@@ -172,7 +172,7 @@ const Page_2_2_gesti_n_de_fichas_y_expedientes: React.FC = () => {
 <h4 className="text-xl font-bold font-headline leading-tight mb-2">Predicción de Éxito</h4>
 <div className="text-4xl font-extrabold mb-4">84%</div>
 <p className="text-sm opacity-90 leading-relaxed mb-6">El cliente muestra una alta correlación con perfiles de "Cierre Rápido" basados en su interacción con el historial de documentos.</p>
-<button className="w-full py-3 bg-white/20 backdrop-blur-md rounded-xl text-xs font-bold uppercase hover:bg-white/30 transition-all">
+<button type="button" className="w-full py-3 bg-white/20 backdrop-blur-md rounded-xl text-xs font-bold uppercase hover:bg-white/30 transition-all">
                                 Ver Recomendaciones
                             </button>
 </div>
@@ -200,7 +200,7 @@ const Page_2_2_gesti_n_de_fichas_y_expedientes: React.FC = () => {
 <span className="text-[10px] px-2 py-1 bg-primary/10 text-primary rounded font-bold">ID_Comercial</span>
 </div>
 </div>
-<button className="w-full py-2 text-[10px] font-bold text-on-surface-variant uppercase border-t border-outline-variant/20 mt-2">
+<button type="button" className="w-full py-2 text-[10px] font-bold text-on-surface-variant uppercase border-t border-outline-variant/20 mt-2">
                                 Gestionar Conexiones
                             </button>
 </div>

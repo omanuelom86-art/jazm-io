@@ -169,20 +169,20 @@ const Page_9_1_preferencias_de_empresa: React.FC = () => {
 <h4 className="font-bold text-sm mb-4">Recursos de Configuración</h4>
 <ul className="space-y-4">
 <li>
-<a className="flex items-center space-x-3 group" href="#">
+<button type="button" className="flex items-center space-x-3 group" >
 <div className="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
 <span className="material-symbols-outlined text-[18px]">menu_book</span>
 </div>
 <span className="text-sm font-medium text-on-surface-variant group-hover:text-on-surface">Guía de Parámetros Regionales</span>
-</a>
+</button>
 </li>
 <li>
-<a className="flex items-center space-x-3 group" href="#">
+<button type="button" className="flex items-center space-x-3 group" >
 <div className="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
 <span className="material-symbols-outlined text-[18px]">security</span>
 </div>
 <span className="text-sm font-medium text-on-surface-variant group-hover:text-on-surface">Políticas de Privacidad de Datos</span>
-</a>
+</button>
 </li>
 </ul>
 </div>

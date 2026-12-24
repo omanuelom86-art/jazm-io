@@ -23,12 +23,12 @@ const Page_4_2_registro_de_conversaciones: React.FC = () => {
 <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-lg">expand_more</span>
 </div>
 <div className="relative">
-<button className="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-xl text-sm font-medium hover:bg-white transition-colors">
+<button type="button" className="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-xl text-sm font-medium hover:bg-white transition-colors">
 <span className="material-symbols-outlined text-lg">calendar_today</span>
 <span>Últimos 7 días</span>
 </button>
 </div>
-<button className="bg-primary text-on-primary px-4 py-2 rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+<button type="button" className="bg-primary text-on-primary px-4 py-2 rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
                         Filtrar
                     </button>
 </div>
@@ -118,7 +118,7 @@ const Page_4_2_registro_de_conversaciones: React.FC = () => {
 <p className="text-xs text-slate-500">Sesión iniciada el 24 de Oct, 10:32 AM</p>
 </div>
 </div>
-<button className="flex items-center gap-2 text-primary font-bold text-sm hover:underline">
+<button type="button" className="flex items-center gap-2 text-primary font-bold text-sm hover:underline">
 <span className="material-symbols-outlined text-lg">download</span>
 <span>Exportar PDF</span>
 </button>
@@ -186,7 +186,7 @@ const Page_4_2_registro_de_conversaciones: React.FC = () => {
 <div className="w-full bg-white/20 h-2 rounded-full mb-6">
 <div className="bg-white h-full rounded-full w-[94%] shadow-[0_0_10px_rgba(255,255,255,0.5)]"></div>
 </div>
-<button className="w-full bg-white text-primary py-3 rounded-xl font-bold text-sm hover:bg-sky-50 transition-colors">
+<button type="button" className="w-full bg-white text-primary py-3 rounded-xl font-bold text-sm hover:bg-sky-50 transition-colors">
                                             Validar Conocimiento
                                         </button>
 </div>

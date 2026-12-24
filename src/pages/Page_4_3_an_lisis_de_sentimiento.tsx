@@ -97,7 +97,7 @@ const Page_4_3_an_lisis_de_sentimiento: React.FC = () => {
 <h4 className="font-bold text-sm">Cliente: Roberto Sánchez</h4>
 <p className="text-xs text-on-surface-variant mt-1 line-clamp-1">"He intentado cancelar tres veces y el sistema no me deja..."</p>
 </div>
-<button className="text-primary font-bold text-xs hover:underline">Intervenir</button>
+<button type="button" className="text-primary font-bold text-xs hover:underline">Intervenir</button>
 </div>
 {/*  Alert Item 2  */}
 <div className="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-error flex items-start justify-between">
@@ -109,7 +109,7 @@ const Page_4_3_an_lisis_de_sentimiento: React.FC = () => {
 <h4 className="font-bold text-sm">Cliente: María González</h4>
 <p className="text-xs text-on-surface-variant mt-1 line-clamp-1">"Ya hablé con tres agentes y nadie me da respuesta..."</p>
 </div>
-<button className="text-primary font-bold text-xs hover:underline">Intervenir</button>
+<button type="button" className="text-primary font-bold text-xs hover:underline">Intervenir</button>
 </div>
 {/*  Alert Item 3  */}
 <div className="bg-white p-4 rounded-2xl shadow-sm border-l-4 border-tertiary-container flex items-start justify-between">
@@ -121,7 +121,7 @@ const Page_4_3_an_lisis_de_sentimiento: React.FC = () => {
 <h4 className="font-bold text-sm">Cliente: Carlos Ruiz</h4>
 <p className="text-xs text-on-surface-variant mt-1 line-clamp-1">"Vaya, que gran servicio me están dando hoy..."</p>
 </div>
-<button className="text-primary font-bold text-xs hover:underline">Revisar</button>
+<button type="button" className="text-primary font-bold text-xs hover:underline">Revisar</button>
 </div>
 </div>
 </section>
@@ -159,7 +159,7 @@ const Page_4_3_an_lisis_de_sentimiento: React.FC = () => {
 <div className="mt-12">
 <div className="flex items-center justify-between mb-6">
 <h3 className="text-xl font-bold">Últimos Chats Analizados</h3>
-<button className="text-primary font-bold text-sm flex items-center gap-1 hover:bg-primary/5 px-3 py-1.5 rounded-lg transition-all">
+<button type="button" className="text-primary font-bold text-sm flex items-center gap-1 hover:bg-primary/5 px-3 py-1.5 rounded-lg transition-all">
                     Ver todo <span className="material-symbols-outlined text-lg">arrow_forward</span>
 </button>
 </div>
@@ -197,7 +197,7 @@ const Page_4_3_an_lisis_de_sentimiento: React.FC = () => {
 <span className="material-symbols-outlined text-secondary text-base" style={{fontVariationSettings: '\'FILL\' 1'}}>star</span>
 </div>
 <div className="col-span-2 text-right">
-<button className="p-2 rounded-full hover:bg-white transition-all opacity-0 group-hover:opacity-100">
+<button aria-label="Mostrar" type="button" className="p-2 rounded-full hover:bg-white transition-all opacity-0 group-hover:opacity-100">
 <span className="material-symbols-outlined text-slate-400">visibility</span>
 </button>
 </div>
@@ -227,7 +227,7 @@ const Page_4_3_an_lisis_de_sentimiento: React.FC = () => {
 <span className="material-symbols-outlined text-outline-variant text-base">star</span>
 </div>
 <div className="col-span-2 text-right">
-<button className="p-2 rounded-full hover:bg-white transition-all opacity-0 group-hover:opacity-100">
+<button aria-label="Mostrar" type="button" className="p-2 rounded-full hover:bg-white transition-all opacity-0 group-hover:opacity-100">
 <span className="material-symbols-outlined text-slate-400">visibility</span>
 </button>
 </div>
@@ -257,7 +257,7 @@ const Page_4_3_an_lisis_de_sentimiento: React.FC = () => {
 <span className="material-symbols-outlined text-outline-variant text-base">star</span>
 </div>
 <div className="col-span-2 text-right">
-<button className="p-2 rounded-full hover:bg-white transition-all opacity-0 group-hover:opacity-100">
+<button aria-label="Mostrar" type="button" className="p-2 rounded-full hover:bg-white transition-all opacity-0 group-hover:opacity-100">
 <span className="material-symbols-outlined text-slate-400">visibility</span>
 </button>
 </div>

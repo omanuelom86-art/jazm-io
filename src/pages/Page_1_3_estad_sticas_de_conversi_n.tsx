@@ -157,7 +157,7 @@ const Page_1_3_estad_sticas_de_conversi_n: React.FC = () => {
 <div className="mt-8 bg-surface-container-lowest p-8 rounded-3xl shadow-sm border border-outline-variant/10 overflow-x-auto">
 <div className="flex justify-between items-center mb-8">
 <h4 className="text-xl font-bold text-on-surface">Eficiencia de Cierre por Agente</h4>
-<button className="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
+<button type="button" className="text-xs font-bold text-primary flex items-center gap-1 hover:underline">
                         Ver informe completo
                         <span className="material-symbols-outlined text-xs">arrow_forward</span>
 </button>

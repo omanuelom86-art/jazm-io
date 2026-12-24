@@ -32,7 +32,7 @@ const Page_3_2_filtros_avanzados_y_segmentaci_n: React.FC = () => {
 <div className="space-y-3">
 <label className="text-xs font-bold uppercase tracking-widest text-outline">Rango de Fecha</label>
 <div className="space-y-2">
-<button className="w-full text-left px-4 py-3 bg-surface-container-highest rounded-xl text-sm flex justify-between items-center group">
+<button type="button" className="w-full text-left px-4 py-3 bg-surface-container-highest rounded-xl text-sm flex justify-between items-center group">
 <span>Últimos 30 días</span>
 <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="calendar_today">calendar_today</span>
 </button>
@@ -86,7 +86,7 @@ const Page_3_2_filtros_avanzados_y_segmentaci_n: React.FC = () => {
 </div>
 </div>
 </div>
-<button className="w-full py-4 bg-surface-container-highest text-primary font-bold rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300">
+<button type="button" className="w-full py-4 bg-surface-container-highest text-primary font-bold rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300">
                             Limpiar Filtros
                         </button>
 </div>
@@ -124,10 +124,10 @@ const Page_3_2_filtros_avanzados_y_segmentaci_n: React.FC = () => {
 <div className="px-8 py-6 border-b border-outline-variant/10 flex justify-between items-center">
 <h4 className="font-headline font-bold text-xl">Resultados Filtrados</h4>
 <div className="flex gap-2">
-<button className="p-2 bg-surface-container-highest rounded-lg text-primary">
+<button type="button" className="p-2 bg-surface-container-highest rounded-lg text-primary">
 <span className="material-symbols-outlined" data-icon="view_list">view_list</span>
 </button>
-<button className="p-2 text-outline hover:text-primary transition-colors">
+<button type="button" className="p-2 text-outline hover:text-primary transition-colors">
 <span className="material-symbols-outlined" data-icon="grid_view">grid_view</span>
 </button>
 </div>
@@ -160,7 +160,7 @@ const Page_3_2_filtros_avanzados_y_segmentaci_n: React.FC = () => {
                                         Calificado por IA
                                     </div>
 </div>
-<button className="p-2 rounded-full hover:bg-primary/10 text-outline group-hover:text-primary transition-all">
+<button aria-label="Siguiente" type="button" className="p-2 rounded-full hover:bg-primary/10 text-outline group-hover:text-primary transition-all">
 <span className="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
 </button>
 </div>
@@ -193,7 +193,7 @@ const Page_3_2_filtros_avanzados_y_segmentaci_n: React.FC = () => {
                                         Calificado por IA
                                     </div>
 </div>
-<button className="p-2 rounded-full hover:bg-primary/10 text-outline group-hover:text-primary transition-all">
+<button aria-label="Siguiente" type="button" className="p-2 rounded-full hover:bg-primary/10 text-outline group-hover:text-primary transition-all">
 <span className="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
 </button>
 </div>
@@ -224,13 +224,13 @@ const Page_3_2_filtros_avanzados_y_segmentaci_n: React.FC = () => {
                                         Calificado por IA
                                     </div>
 </div>
-<button className="p-2 rounded-full hover:bg-primary/10 text-outline group-hover:text-primary transition-all">
+<button aria-label="Siguiente" type="button" className="p-2 rounded-full hover:bg-primary/10 text-outline group-hover:text-primary transition-all">
 <span className="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
 </button>
 </div>
 </div>
 <div className="p-6 bg-surface-container-low border-t border-outline-variant/10 flex justify-center">
-<button className="text-primary font-bold text-sm flex items-center gap-2 hover:translate-y-[-2px] transition-transform">
+<button type="button" className="text-primary font-bold text-sm flex items-center gap-2 hover:translate-y-[-2px] transition-transform">
                                 Ver más resultados
                                 <span className="material-symbols-outlined" data-icon="keyboard_arrow_down">keyboard_arrow_down</span>
 </button>

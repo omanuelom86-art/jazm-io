@@ -5,19 +5,19 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build",
-        "preview": "vite preview"
+        "typecheck": "tsc --noEmit",
+        "build": "tsc --noEmit && vite build",
+        "preview": "vite preview",
+        "test": "node --test api/whatsapp/webhook.test.mjs"
     },
     "dependencies": {
         "@supabase/supabase-js": "^2.103.0",
         "clsx": "^2.1.1",
-        "express": "^5.2.1",
         "framer-motion": "^11.11.17",
         "lucide-react": "^0.460.0",
         "react": "^18.3.1",
         "react-dom": "^18.3.1",
         "react-router-dom": "^6.28.0",
-        "serve": "^14.2.6",
         "tailwind-merge": "^2.5.4"
     },
     "engines": {

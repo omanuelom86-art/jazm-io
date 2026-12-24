@@ -219,8 +219,8 @@ const Page_10_2_monitoreo_de_consumo_de_ia: React.FC = () => {
 <footer className="mt-12 flex justify-between items-center text-outline text-xs border-t border-outline-variant/20 pt-6">
 <p>© 2024 Ether Admin - Inteligencia Operativa Global</p>
 <div className="flex gap-4">
-<a className="hover:text-primary transition-colors" href="#">Términos de API</a>
-<a className="hover:text-primary transition-colors" href="#">Estado del Servidor</a>
+<button type="button" className="hover:text-primary transition-colors" >Términos de API</button>
+<button type="button" className="hover:text-primary transition-colors" >Estado del Servidor</button>
 </div>
 </footer>
 

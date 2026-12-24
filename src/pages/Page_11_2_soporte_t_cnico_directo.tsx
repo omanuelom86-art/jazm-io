@@ -53,9 +53,9 @@ const Page_11_2_soporte_t_cnico_directo: React.FC = () => {
 {/*  Input Area  */}
 <div className="p-6 bg-surface-container-lowest border-t border-surface-container">
 <div className="flex items-center gap-4 bg-surface-container-low rounded-xl px-4 py-3">
-<button className="material-symbols-outlined text-slate-400">attach_file</button>
+<button type="button" className="material-symbols-outlined text-slate-400">attach_file</button>
 <input className="bg-transparent border-none focus:ring-0 w-full text-sm placeholder:text-slate-400" placeholder="Escribe tu mensaje aquí..." type="text"/>
-<button className="bg-primary text-white p-2 rounded-lg flex items-center justify-center">
+<button aria-label="Enviar" type="button" className="bg-primary text-white p-2 rounded-lg flex items-center justify-center">
 <span className="material-symbols-outlined">send</span>
 </button>
 </div>
@@ -129,10 +129,10 @@ const Page_11_2_soporte_t_cnico_directo: React.FC = () => {
 <p className="text-xs text-slate-500 mb-4 leading-relaxed">
                         El 80% de las dudas sobre facturación se resuelven en nuestra sección de preguntas frecuentes autogestionadas.
                     </p>
-<a className="text-primary font-bold text-xs flex items-center gap-1 hover:underline" href="#">
+<button type="button" className="text-primary font-bold text-xs flex items-center gap-1 hover:underline" >
                         Ir al Centro de Ayuda
                         <span className="material-symbols-outlined text-sm">arrow_forward</span>
-</a>
+</button>
 </section>
 {/*  Team Status Card  */}
 <section className="bg-inverse-surface text-inverse-on-surface p-6 rounded-xl relative overflow-hidden">

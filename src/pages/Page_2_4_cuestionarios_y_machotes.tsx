@@ -50,7 +50,7 @@ const Page_2_4_cuestionarios_y_machotes: React.FC = () => {
                                     </div>
                                 </div>
                             </div>
-                            <button className="w-full py-4 border-2 border-dashed border-outline-variant/30 rounded-xl text-slate-400 font-medium hover:bg-slate-50 hover:text-primary hover:border-primary/50 transition-all flex items-center justify-center gap-2 group">
+                            <button type="button" className="w-full py-4 border-2 border-dashed border-outline-variant/30 rounded-xl text-slate-400 font-medium hover:bg-slate-50 hover:text-primary hover:border-primary/50 transition-all flex items-center justify-center gap-2 group">
                                 <span className="material-symbols-outlined group-hover:scale-110 transition-transform">add_circle</span>
                                 Añadir nueva sección o pregunta
                             </button>
@@ -142,8 +142,8 @@ const Page_2_4_cuestionarios_y_machotes: React.FC = () => {
                             </div>
                         </div>
                         <div className="bg-white p-4 border-t border-slate-100 flex justify-end gap-3">
-                            <button className="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 rounded-lg transition-colors">Descargar Borrador</button>
-                            <button className="px-4 py-2 text-xs font-bold bg-primary text-white rounded-lg shadow-md hover:shadow-lg transition-all">Guardar Machote</button>
+                            <button type="button" className="px-4 py-2 text-xs font-bold text-slate-500 hover:bg-slate-50 rounded-lg transition-colors">Descargar Borrador</button>
+                            <button type="button" className="px-4 py-2 text-xs font-bold bg-primary text-white rounded-lg shadow-md hover:shadow-lg transition-all">Guardar Machote</button>
                         </div>
                     </div>
                     {/*  Quick Stats / AI Analytics  */}
