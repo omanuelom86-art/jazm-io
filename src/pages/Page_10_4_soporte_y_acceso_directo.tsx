@@ -39,11 +39,11 @@ const Page_10_4_soporte_y_acceso_directo: React.FC = () => {
 </div>
 </div>
 <div className="flex flex-col gap-2">
-<button className="bg-primary text-white font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 hover:bg-primary-container transition-colors">
+<button type="button" className="bg-primary text-white font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 hover:bg-primary-container transition-colors">
 <span className="material-symbols-outlined text-sm">login</span>
                                 Acceso Directo
                             </button>
-<button className="text-primary font-bold py-2 px-4 rounded-lg text-sm bg-primary/5 hover:bg-primary/10 transition-colors">
+<button type="button" className="text-primary font-bold py-2 px-4 rounded-lg text-sm bg-primary/5 hover:bg-primary/10 transition-colors">
                                 Ver Detalles
                             </button>
 </div>
@@ -71,11 +71,11 @@ const Page_10_4_soporte_y_acceso_directo: React.FC = () => {
 </div>
 </div>
 <div className="flex flex-col gap-2">
-<button className="bg-surface-container-highest text-on-surface font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 hover:bg-outline-variant transition-colors">
+<button type="button" className="bg-surface-container-highest text-on-surface font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 hover:bg-outline-variant transition-colors">
 <span className="material-symbols-outlined text-sm">login</span>
                                 Acceso Directo
                             </button>
-<button className="text-primary font-bold py-2 px-4 rounded-lg text-sm bg-primary/5 hover:bg-primary/10 transition-colors">
+<button type="button" className="text-primary font-bold py-2 px-4 rounded-lg text-sm bg-primary/5 hover:bg-primary/10 transition-colors">
                                 Ver Detalles
                             </button>
 </div>
@@ -103,11 +103,11 @@ const Page_10_4_soporte_y_acceso_directo: React.FC = () => {
 </div>
 </div>
 <div className="flex flex-col gap-2">
-<button className="bg-surface-container-highest text-on-surface font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 hover:bg-outline-variant transition-colors">
+<button type="button" className="bg-surface-container-highest text-on-surface font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-2 hover:bg-outline-variant transition-colors">
 <span className="material-symbols-outlined text-sm">login</span>
                                 Acceso Directo
                             </button>
-<button className="text-primary font-bold py-2 px-4 rounded-lg text-sm bg-primary/5 hover:bg-primary/10 transition-colors">
+<button type="button" className="text-primary font-bold py-2 px-4 rounded-lg text-sm bg-primary/5 hover:bg-primary/10 transition-colors">
                                 Ver Detalles
                             </button>
 </div>

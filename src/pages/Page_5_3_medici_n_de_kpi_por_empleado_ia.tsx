@@ -35,10 +35,10 @@ const Page_5_3_medici_n_de_kpi_por_empleado_ia: React.FC = () => {
 </div>
 </div>
 <div className="flex md:flex-col gap-2">
-<button className="p-3 bg-surface-container-high hover:bg-primary-container hover:text-white transition-all rounded-2xl text-on-surface-variant">
+<button aria-label="Editar" type="button" className="p-3 bg-surface-container-high hover:bg-primary-container hover:text-white transition-all rounded-2xl text-on-surface-variant">
 <span className="material-symbols-outlined">edit</span>
 </button>
-<button className="p-3 bg-surface-container-high hover:bg-primary-container hover:text-white transition-all rounded-2xl text-on-surface-variant">
+<button type="button" className="p-3 bg-surface-container-high hover:bg-primary-container hover:text-white transition-all rounded-2xl text-on-surface-variant">
 <span className="material-symbols-outlined">settings_suggest</span>
 </button>
 </div>
@@ -116,8 +116,8 @@ const Page_5_3_medici_n_de_kpi_por_empleado_ia: React.FC = () => {
 <p className="text-sm text-on-surface-variant">Volumen de mensajes procesados por hora</p>
 </div>
 <div className="flex gap-2">
-<button className="px-4 py-2 bg-surface-container-low text-xs font-bold rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors">7 Días</button>
-<button className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl shadow-lg shadow-primary/20">30 Días</button>
+<button type="button" className="px-4 py-2 bg-surface-container-low text-xs font-bold rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors">7 Días</button>
+<button type="button" className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-xl shadow-lg shadow-primary/20">30 Días</button>
 </div>
 </div>
 {/*  Simplified Visual Chart  */}
@@ -199,7 +199,7 @@ const Page_5_3_medici_n_de_kpi_por_empleado_ia: React.FC = () => {
 <span className="text-[10px] font-bold text-secondary">CITA</span>
 </div>
 </div>
-<button className="w-full mt-6 py-3 text-sm font-bold text-primary hover:bg-primary-fixed rounded-xl transition-all">Ver Historial Completo</button>
+<button type="button" className="w-full mt-6 py-3 text-sm font-bold text-primary hover:bg-primary-fixed rounded-xl transition-all">Ver Historial Completo</button>
 </div>
 </div>
 </div>

@@ -19,7 +19,7 @@ const Page_10_3_reportes_de_ingresos_y_gastos: React.FC = () => {
 <span className="material-symbols-outlined text-outline">calendar_today</span>
 <span className="text-sm font-semibold">Últimos 30 días</span>
 </div>
-<button className="bg-primary text-white px-6 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl shadow-primary/20">
+<button type="button" className="bg-primary text-white px-6 py-2 rounded-xl font-bold flex items-center gap-2 shadow-xl shadow-primary/20">
 <span className="material-symbols-outlined text-sm">download</span>
                         Exportar
                     </button>
@@ -175,7 +175,7 @@ const Page_10_3_reportes_de_ingresos_y_gastos: React.FC = () => {
 <div className="bg-surface-container-low rounded-2xl overflow-hidden border border-outline-variant/5">
 <div className="px-8 py-6 flex justify-between items-center border-b border-outline-variant/10">
 <h4 className="font-headline font-extrabold text-lg">Suscripciones Recientes</h4>
-<button className="text-xs font-bold text-primary hover:underline">Ver todas</button>
+<button type="button" className="text-xs font-bold text-primary hover:underline">Ver todas</button>
 </div>
 <div className="divide-y divide-outline-variant/10">
 <div className="px-8 py-4 flex items-center justify-between hover:bg-surface-container transition-colors">
@@ -223,7 +223,7 @@ const Page_10_3_reportes_de_ingresos_y_gastos: React.FC = () => {
 <div className="bg-surface-container-low rounded-2xl overflow-hidden border border-outline-variant/5">
 <div className="px-8 py-6 flex justify-between items-center border-b border-outline-variant/10">
 <h4 className="font-headline font-extrabold text-lg">Facturas de Infraestructura</h4>
-<button className="text-xs font-bold text-primary hover:underline">Gestionar Pagos</button>
+<button type="button" className="text-xs font-bold text-primary hover:underline">Gestionar Pagos</button>
 </div>
 <div className="divide-y divide-outline-variant/10">
 <div className="px-8 py-4 flex items-center justify-between hover:bg-surface-container transition-colors">

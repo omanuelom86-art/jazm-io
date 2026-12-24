@@ -23,7 +23,7 @@ const Page_7_2_definici_n_de_permisos_por_rol: React.FC = () => {
 {/*  Role Selector Bento Section  */}
 <section className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-12">
 {/*  Role Card: Admin  */}
-<button className="group relative overflow-hidden bg-surface-container-low p-6 rounded-2xl flex flex-col text-left transition-all hover:bg-surface-container-high ring-2 ring-transparent">
+<button type="button" className="group relative overflow-hidden bg-surface-container-low p-6 rounded-2xl flex flex-col text-left transition-all hover:bg-surface-container-high ring-2 ring-transparent">
 <div className="mb-4 text-primary">
 <span className="material-symbols-outlined text-3xl">admin_panel_settings</span>
 </div>
@@ -31,7 +31,7 @@ const Page_7_2_definici_n_de_permisos_por_rol: React.FC = () => {
 <span className="text-sm text-on-surface-variant leading-relaxed">Control total del sistema y gestión de facturación.</span>
 </button>
 {/*  Role Card: Gerente (Active)  */}
-<button className="group relative overflow-hidden bg-white p-6 rounded-2xl flex flex-col text-left transition-all ring-2 ring-primary shadow-sm">
+<button type="button" className="group relative overflow-hidden bg-white p-6 rounded-2xl flex flex-col text-left transition-all ring-2 ring-primary shadow-sm">
 <div className="mb-4 text-primary">
 <span className="material-symbols-outlined text-3xl" style={{fontVariationSettings: '\'FILL\' 1'}}>manage_accounts</span>
 </div>
@@ -42,7 +42,7 @@ const Page_7_2_definici_n_de_permisos_por_rol: React.FC = () => {
 </div>
 </button>
 {/*  Role Card: Vendedor  */}
-<button className="group relative overflow-hidden bg-surface-container-low p-6 rounded-2xl flex flex-col text-left transition-all hover:bg-surface-container-high">
+<button type="button" className="group relative overflow-hidden bg-surface-container-low p-6 rounded-2xl flex flex-col text-left transition-all hover:bg-surface-container-high">
 <div className="mb-4 text-primary/60 group-hover:text-primary transition-colors">
 <span className="material-symbols-outlined text-3xl">trending_up</span>
 </div>
@@ -50,7 +50,7 @@ const Page_7_2_definici_n_de_permisos_por_rol: React.FC = () => {
 <span className="text-sm text-on-surface-variant leading-relaxed">Gestión de prospectos, embudos y tareas diarias.</span>
 </button>
 {/*  Role Card: Soporte  */}
-<button className="group relative overflow-hidden bg-surface-container-low p-6 rounded-2xl flex flex-col text-left transition-all hover:bg-surface-container-high">
+<button type="button" className="group relative overflow-hidden bg-surface-container-low p-6 rounded-2xl flex flex-col text-left transition-all hover:bg-surface-container-high">
 <div className="mb-4 text-primary/60 group-hover:text-primary transition-colors">
 <span className="material-symbols-outlined text-3xl">contact_support</span>
 </div>
@@ -242,8 +242,8 @@ const Page_7_2_definici_n_de_permisos_por_rol: React.FC = () => {
 <p className="text-sm font-medium">Los cambios afectarán a 14 usuarios con el rol de <strong>Gerente</strong> actualmente activos.</p>
 </div>
 <div className="flex items-center gap-4">
-<button className="text-on-surface font-semibold px-6 py-3 hover:bg-surface-container-high rounded-xl transition-all">Descartar</button>
-<button className="bg-primary text-white px-10 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/25 hover:brightness-110 active:scale-95 transition-all">Guardar cambios</button>
+<button type="button" className="text-on-surface font-semibold px-6 py-3 hover:bg-surface-container-high rounded-xl transition-all">Descartar</button>
+<button type="button" className="bg-primary text-white px-10 py-3.5 rounded-xl font-bold shadow-lg shadow-primary/25 hover:brightness-110 active:scale-95 transition-all">Guardar cambios</button>
 </div>
 </div>
 

@@ -29,7 +29,7 @@ const Page_configuraci_n_general: React.FC = () => {
                                     <h3 className="text-xl font-bold font-headline text-on-surface mb-1">Perfil de Empresa</h3>
                                     <p className="text-sm text-on-surface-variant">Identidad corporativa y localización base.</p>
                                 </div>
-                                <button className="bg-white px-4 py-2 rounded-full text-xs font-bold text-primary shadow-sm hover:bg-surface-container-high transition-colors">EDITAR PERFIL</button>
+                                <button type="button" className="bg-white px-4 py-2 rounded-full text-xs font-bold text-primary shadow-sm hover:bg-surface-container-high transition-colors">EDITAR PERFIL</button>
                             </div>
                             <div className="grid md:grid-cols-2 gap-6 mt-2">
                                 <div className="flex flex-col gap-1">
@@ -141,15 +141,15 @@ const Page_configuraci_n_general: React.FC = () => {
                             </div>
                             <h4 className="font-headline font-bold text-lg mb-2">Reportes por IA</h4>
                             <p className="text-sm text-on-surface-variant mb-4">Tu moneda actual es <strong className="text-on-surface">EUR (€)</strong>. Todos los cálculos de ROI se ajustarán automáticamente.</p>
-                            <button className="w-full py-3 bg-surface-container-low text-primary text-sm font-bold rounded-xl hover:bg-surface-container-high transition-colors">VER ANALÍTICAS</button>
+                            <button type="button" className="w-full py-3 bg-surface-container-low text-primary text-sm font-bold rounded-xl hover:bg-surface-container-high transition-colors">VER ANALÍTICAS</button>
                         </div>
                         {/*  Support Card  */}
                         <div className="bg-surface-container-low rounded-xl p-6 border-l-4 border-primary">
                             <p className="text-xs font-bold text-primary uppercase mb-2">Soporte Premium</p>
                             <p className="text-sm text-on-surface mb-3 italic">"¿Necesitas ayuda configurando tu API?"</p>
-                            <a className="text-sm font-bold flex items-center gap-2 text-on-surface hover:text-primary transition-colors" href="#">
+                            <button type="button" className="text-sm font-bold flex items-center gap-2 text-on-surface hover:text-primary transition-colors" >
                                 Contactar Asesor <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -157,8 +157,8 @@ const Page_configuraci_n_general: React.FC = () => {
                 <footer className="mt-12 pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-6">
                     <p className="text-sm text-outline">Última sincronización: Hace 4 minutos • ID: JZ-882-X</p>
                     <div className="flex gap-4">
-                        <button className="px-8 py-3 rounded-full text-sm font-bold text-on-surface-variant hover:bg-surface-container-high transition-colors">DESCARTAR CAMBIOS</button>
-                        <button className="px-8 py-3 rounded-full text-sm font-bold bg-gradient-to-r from-primary to-primary-container text-white shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">GUARDAR CONFIGURACIÓN</button>
+                        <button type="button" className="px-8 py-3 rounded-full text-sm font-bold text-on-surface-variant hover:bg-surface-container-high transition-colors">DESCARTAR CAMBIOS</button>
+                        <button type="button" className="px-8 py-3 rounded-full text-sm font-bold bg-gradient-to-r from-primary to-primary-container text-white shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">GUARDAR CONFIGURACIÓN</button>
                     </div>
                 </footer>
             </section>

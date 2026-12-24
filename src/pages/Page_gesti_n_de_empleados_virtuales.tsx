@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { notify } from '../lib/ui';
 import { supabase } from '../lib/supabase';
 
 type AIAgent = {
@@ -31,7 +32,7 @@ const Page_gesti_n_de_empleados_virtuales: React.FC = () => {
         setIsCreating(true);
         const { data: userResponse } = await supabase.auth.getUser();
         if (!userResponse.user) {
-            alert('Inicia sesión real para agregar agentes.');
+            notify('Inicia sesión real para agregar agentes.');
             setIsCreating(false);
             return;
         }
@@ -46,7 +47,7 @@ const Page_gesti_n_de_empleados_virtuales: React.FC = () => {
         };
 
         const { data, error } = await supabase.from('ai_agents').insert([newAgent]).select();
-        if (error) alert('Error: ' + error.message);
+        if (error) notify('Error: ' + error.message);
         else if (data) setAgents([...agents, ...data]);
 
         setIsCreating(false);
@@ -190,13 +191,13 @@ const Page_gesti_n_de_empleados_virtuales: React.FC = () => {
                                     <p className="text-xs text-white/80 leading-relaxed">Elena está recibiendo muchas consultas técnicas. ¿Quieres clonarla y asignar una versión especializada en Soporte?</p>
                                 </div>
                             </div>
-                            <button className="w-full py-2 bg-white text-primary text-xs font-bold rounded-xl hover:bg-opacity-90 transition-opacity">Clonar Agente</button>
+                            <button type="button" className="w-full py-2 bg-white text-primary text-xs font-bold rounded-xl hover:bg-opacity-90 transition-opacity">Clonar Agente</button>
                         </div>
                     </section>
                 </div>
             </div>
             {/*  FAB (Only on relevant screens - Mandate)  */}
-            <button className="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform md:hidden">
+            <button aria-label="Agregar" type="button" className="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform md:hidden">
                 <span className="material-symbols-outlined">add</span>
             </button>
 

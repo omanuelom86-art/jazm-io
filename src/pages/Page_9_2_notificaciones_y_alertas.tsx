@@ -122,7 +122,7 @@ const Page_9_2_notificaciones_y_alertas: React.FC = () => {
 <p className="text-primary-fixed/80 text-sm leading-relaxed">
                                 JAZM.IO ha detectado que recibes demasiadas alertas de WhatsApp por la mañana. ¿Quieres que las agrupemos en un resumen a las 9:00 AM?
                             </p>
-<button className="mt-6 px-4 py-2 bg-white text-primary text-xs font-bold rounded-full hover:scale-105 transition-transform">
+<button type="button" className="mt-6 px-4 py-2 bg-white text-primary text-xs font-bold rounded-full hover:scale-105 transition-transform">
                                 APLICAR CAMBIO
                             </button>
 </div>
@@ -158,10 +158,10 @@ const Page_9_2_notificaciones_y_alertas: React.FC = () => {
 {/*  Global Footer Actions  */}
 <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 py-8 border-t border-slate-200">
 <div className="flex items-center gap-4">
-<button className="px-6 py-3 rounded-xl font-headline font-bold text-primary hover:bg-surface-container-high transition-colors">
+<button type="button" className="px-6 py-3 rounded-xl font-headline font-bold text-primary hover:bg-surface-container-high transition-colors">
                         Restablecer Predeterminados
                     </button>
-<button className="px-8 py-3 bg-primary text-on-primary rounded-xl font-headline font-bold shadow-lg shadow-primary/30 hover:translate-y-[-2px] active:scale-95 transition-all">
+<button type="button" className="px-8 py-3 bg-primary text-on-primary rounded-xl font-headline font-bold shadow-lg shadow-primary/30 hover:translate-y-[-2px] active:scale-95 transition-all">
                         Guardar Configuración
                     </button>
 </div>

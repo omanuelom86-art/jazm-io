@@ -15,11 +15,11 @@ const Page_10_1_gesti_n_de_instancias_y_empresas: React.FC = () => {
                         <p className="text-on-surface-variant max-w-xl">Supervisa y administra el acceso a todas las organizaciones activas en la infraestructura Ether Admin.</p>
                     </div>
                     <div className="flex items-center gap-3">
-                        <button className="bg-surface-container-high px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+                        <button type="button" className="bg-surface-container-high px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
                             <span className="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
                             Filtros
                         </button>
-                        <button className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform flex items-center gap-2">
+                        <button type="button" className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform flex items-center gap-2">
                             <span className="material-symbols-outlined text-[20px]" data-icon="add">add</span>
                             Nueva Instancia
                         </button>
@@ -64,7 +64,7 @@ const Page_10_1_gesti_n_de_instancias_y_empresas: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex-shrink-0">
-                            <button className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
+                            <button type="button" className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
                                 Ingresar a Instancia
                                 <span className="material-symbols-outlined text-[18px]" data-icon="login">login</span>
                             </button>
@@ -100,7 +100,7 @@ const Page_10_1_gesti_n_de_instancias_y_empresas: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex-shrink-0">
-                            <button className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
+                            <button type="button" className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
                                 Ingresar a Instancia
                                 <span className="material-symbols-outlined text-[18px]" data-icon="login">login</span>
                             </button>
@@ -136,7 +136,7 @@ const Page_10_1_gesti_n_de_instancias_y_empresas: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex-shrink-0">
-                            <button className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
+                            <button type="button" className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
                                 Ingresar a Instancia
                                 <span className="material-symbols-outlined text-[18px]" data-icon="login">login</span>
                             </button>
@@ -172,7 +172,7 @@ const Page_10_1_gesti_n_de_instancias_y_empresas: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex-shrink-0">
-                            <button className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
+                            <button type="button" className="bg-surface-container-high text-on-surface px-5 py-2.5 rounded-xl font-bold hover:bg-primary hover:text-white transition-all duration-300 flex items-center gap-2">
                                 Ingresar a Instancia
                                 <span className="material-symbols-outlined text-[18px]" data-icon="login">login</span>
                             </button>
@@ -183,13 +183,13 @@ const Page_10_1_gesti_n_de_instancias_y_empresas: React.FC = () => {
                 <div className="mt-12 flex items-center justify-between">
                     <p className="text-sm text-on-surface-variant font-medium">Mostrando 1-10 de 24 instancias totales</p>
                     <div className="flex items-center gap-2">
-                        <button className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors disabled:opacity-30" disabled={true}>
+                        <button aria-label="Anterior" type="button" className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors disabled:opacity-30" disabled={true}>
                             <span className="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
                         </button>
-                        <button className="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-white font-bold">1</button>
-                        <button className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-bold">2</button>
-                        <button className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-bold">3</button>
-                        <button className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors">
+                        <button type="button" className="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-white font-bold">1</button>
+                        <button type="button" className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-bold">2</button>
+                        <button type="button" className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors font-bold">3</button>
+                        <button aria-label="Siguiente" type="button" className="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors">
                             <span className="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
                         </button>
                     </div>
@@ -225,7 +225,7 @@ const Page_10_1_gesti_n_de_instancias_y_empresas: React.FC = () => {
                     </div>
                     <h4 className="font-headline text-lg font-extrabold mb-2">Seguridad Global</h4>
                     <p className="text-xs text-white/80 leading-relaxed mb-4">Todas las instancias están bajo el protocolo de cifrado Ether-Shield v2.1.</p>
-                    <button className="text-xs font-bold py-2 px-4 bg-white/10 backdrop-blur-md rounded-lg hover:bg-white/20 transition-colors">Ver Reporte</button>
+                    <button type="button" className="text-xs font-bold py-2 px-4 bg-white/10 backdrop-blur-md rounded-lg hover:bg-white/20 transition-colors">Ver Reporte</button>
                 </div>
             </aside>
 

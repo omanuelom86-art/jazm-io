@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { notify } from '../lib/ui';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
@@ -23,7 +24,7 @@ const Page_registro: React.FC = () => {
             setErrorMsg(error.message);
             setLoading(false);
         } else {
-            alert('¡Registro exitoso! Ya puedes iniciar sesión.');
+            notify('¡Registro exitoso! Ya puedes iniciar sesión.');
             navigate('/jazmio_ingreso');
         }
     };

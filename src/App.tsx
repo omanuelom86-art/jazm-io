@@ -3,6 +3,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import DashboardLayout from './components/DashboardLayout';
 import ErrorBoundary from './components/ErrorBoundary';
+import UIHost from './components/ui/UIHost';
 
 const PageLoader = () => (
     <div className="flex h-screen w-screen items-center justify-center bg-surface">
@@ -66,6 +67,8 @@ const Page_11_2_soporte_t_cnico_directo = lazy(() => import('./pages/Page_11_2_s
 
 const App: React.FC = () => {
     return (
+        <>
+        <UIHost />
         <Router>
           <ErrorBoundary>
             <Suspense fallback={<PageLoader />}>
@@ -133,6 +136,7 @@ const App: React.FC = () => {
             </Suspense>
           </ErrorBoundary>
         </Router>
+        </>
     );
 };
 

@@ -15,9 +15,9 @@ const Page_dashboard_ia: React.FC = () => {
 <p className="text-on-surface-variant mt-1">Bienvenido de nuevo. Aquí está lo que está pasando hoy.</p>
 </div>
 <div className="flex items-center gap-3 bg-surface-container-low p-1.5 rounded-xl self-start">
-<button className="px-4 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm text-xs font-bold text-primary">USD</button>
-<button className="px-4 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">EUR</button>
-<button className="px-4 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">MXN</button>
+<button type="button" className="px-4 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm text-xs font-bold text-primary">USD</button>
+<button type="button" className="px-4 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">EUR</button>
+<button type="button" className="px-4 py-1.5 rounded-lg text-xs font-medium text-on-surface-variant hover:bg-surface-container-high transition-colors">MXN</button>
 </div>
 </div>
 {/*  Bento Grid Layout  */}
@@ -75,7 +75,7 @@ const Page_dashboard_ia: React.FC = () => {
 </div>
 </div>
 </div>
-<button className="relative z-10 mt-8 w-full bg-white text-primary font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
+<button type="button" className="relative z-10 mt-8 w-full bg-white text-primary font-bold py-3 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors">
                     Ver Informe Completo
                     <span className="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
 </button>

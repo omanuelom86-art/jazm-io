@@ -15,11 +15,11 @@ const Page_gesti_n_de_equipos_y_roles: React.FC = () => {
 <p className="text-on-surface-variant text-lg">Configura roles, permisos y estructura jerárquica de tu empresa.</p>
 </div>
 <div className="flex gap-3">
-<button className="bg-surface-container-high px-6 py-3 rounded-xl font-bold text-primary flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<button type="button" className="bg-surface-container-high px-6 py-3 rounded-xl font-bold text-primary flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
 <span className="material-symbols-outlined" data-icon="group_add">group_add</span>
                         Crear Equipo
                     </button>
-<button className="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20">
+<button type="button" className="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20">
 <span className="material-symbols-outlined" data-icon="person_add">person_add</span>
                         Invitar Usuario
                     </button>
@@ -79,8 +79,8 @@ const Page_gesti_n_de_equipos_y_roles: React.FC = () => {
 <div className="flex items-center gap-8">
 <span className="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wide">Activo</span>
 <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-<button className="p-2 hover:bg-surface-container-highest rounded-lg"><span className="material-symbols-outlined text-slate-600" data-icon="edit">edit</span></button>
-<button className="p-2 hover:bg-error-container hover:text-error rounded-lg"><span className="material-symbols-outlined" data-icon="delete">delete</span></button>
+<button aria-label="Editar" type="button" className="p-2 hover:bg-surface-container-highest rounded-lg"><span className="material-symbols-outlined text-slate-600" data-icon="edit">edit</span></button>
+<button aria-label="Eliminar" type="button" className="p-2 hover:bg-error-container hover:text-error rounded-lg"><span className="material-symbols-outlined" data-icon="delete">delete</span></button>
 </div>
 </div>
 </div>
@@ -96,8 +96,8 @@ const Page_gesti_n_de_equipos_y_roles: React.FC = () => {
 <div className="flex items-center gap-8">
 <span className="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wide">Activo</span>
 <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-<button className="p-2 hover:bg-surface-container-highest rounded-lg"><span className="material-symbols-outlined text-slate-600" data-icon="edit">edit</span></button>
-<button className="p-2 hover:bg-error-container hover:text-error rounded-lg"><span className="material-symbols-outlined" data-icon="delete">delete</span></button>
+<button aria-label="Editar" type="button" className="p-2 hover:bg-surface-container-highest rounded-lg"><span className="material-symbols-outlined text-slate-600" data-icon="edit">edit</span></button>
+<button aria-label="Eliminar" type="button" className="p-2 hover:bg-error-container hover:text-error rounded-lg"><span className="material-symbols-outlined" data-icon="delete">delete</span></button>
 </div>
 </div>
 </div>
@@ -113,8 +113,8 @@ const Page_gesti_n_de_equipos_y_roles: React.FC = () => {
 <div className="flex items-center gap-8">
 <span className="px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-wide">Pendiente</span>
 <div className="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-<button className="p-2 hover:bg-surface-container-highest rounded-lg"><span className="material-symbols-outlined text-slate-600" data-icon="edit">edit</span></button>
-<button className="p-2 hover:bg-error-container hover:text-error rounded-lg"><span className="material-symbols-outlined" data-icon="delete">delete</span></button>
+<button aria-label="Editar" type="button" className="p-2 hover:bg-surface-container-highest rounded-lg"><span className="material-symbols-outlined text-slate-600" data-icon="edit">edit</span></button>
+<button aria-label="Eliminar" type="button" className="p-2 hover:bg-error-container hover:text-error rounded-lg"><span className="material-symbols-outlined" data-icon="delete">delete</span></button>
 </div>
 </div>
 </div>
@@ -163,7 +163,7 @@ const Page_gesti_n_de_equipos_y_roles: React.FC = () => {
 </div>
 </label>
 </div>
-<button className="w-full mt-6 py-2 text-xs font-bold text-primary hover:bg-primary/5 rounded-lg border border-primary/20 transition-colors">
+<button type="button" className="w-full mt-6 py-2 text-xs font-bold text-primary hover:bg-primary/5 rounded-lg border border-primary/20 transition-colors">
                                     Actualizar Permisos
                                 </button>
 </div>
@@ -179,7 +179,7 @@ const Page_gesti_n_de_equipos_y_roles: React.FC = () => {
 <span className="material-symbols-outlined text-slate-400" data-icon="chevron_right">chevron_right</span>
 </div>
 </div>
-<button className="w-full py-4 rounded-2xl border-2 border-dashed border-outline-variant text-slate-500 font-bold flex items-center justify-center gap-2 hover:border-primary hover:text-primary transition-all">
+<button type="button" className="w-full py-4 rounded-2xl border-2 border-dashed border-outline-variant text-slate-500 font-bold flex items-center justify-center gap-2 hover:border-primary hover:text-primary transition-all">
 <span className="material-symbols-outlined" data-icon="add">add</span>
                                 Nuevo Rol de Usuario
                             </button>
@@ -194,8 +194,8 @@ const Page_gesti_n_de_equipos_y_roles: React.FC = () => {
                             Hemos detectado que <span className="text-secondary font-bold">Sofía Méndez</span> tiene un rendimiento superior en cierres. ¿Deseas asignarle el rol de <span className="text-primary-fixed">Team Lead</span> para optimizar el equipo de ventas?
                         </p>
 <div className="mt-6 flex gap-3">
-<button className="bg-white/10 px-4 py-2 rounded-xl text-xs font-bold hover:bg-white/20 transition-colors">Ignorar</button>
-<button className="bg-secondary text-on-secondary px-4 py-2 rounded-xl text-xs font-bold shadow-lg shadow-secondary/20">Aplicar Cambio</button>
+<button type="button" className="bg-white/10 px-4 py-2 rounded-xl text-xs font-bold hover:bg-white/20 transition-colors">Ignorar</button>
+<button type="button" className="bg-secondary text-on-secondary px-4 py-2 rounded-xl text-xs font-bold shadow-lg shadow-secondary/20">Aplicar Cambio</button>
 </div>
 </div>
 </div>

@@ -30,14 +30,14 @@ const Page_ayuda_y_soporte: React.FC = () => {
 <h3 className="text-2xl font-bold font-headline mb-4">Documentación Estratégica</h3>
 <p className="text-on-surface-variant leading-relaxed mb-8 max-w-md">Guías detalladas sobre la integración de agentes IA, flujos de CRM avanzados y administración de equipos.</p>
 <div className="grid grid-cols-2 gap-4">
-<a className="p-4 rounded-xl bg-surface-container-low hover:bg-sky-50 transition-colors flex items-center gap-3 group/item" href="#">
+<button type="button" className="p-4 rounded-xl bg-surface-container-low hover:bg-sky-50 transition-colors flex items-center gap-3 group/item" >
 <span className="material-symbols-outlined text-primary">rocket_launch</span>
 <span className="text-sm font-semibold">Primeros Pasos</span>
-</a>
-<a className="p-4 rounded-xl bg-surface-container-low hover:bg-sky-50 transition-colors flex items-center gap-3 group/item" href="#">
+</button>
+<button type="button" className="p-4 rounded-xl bg-surface-container-low hover:bg-sky-50 transition-colors flex items-center gap-3 group/item" >
 <span className="material-symbols-outlined text-primary">terminal</span>
 <span className="text-sm font-semibold">API Reference</span>
-</a>
+</button>
 </div>
 </div>
 </div>
@@ -50,7 +50,7 @@ const Page_ayuda_y_soporte: React.FC = () => {
 <h3 className="text-2xl font-bold font-headline mb-2">Soporte Directo</h3>
 <p className="text-primary-fixed/80 text-sm mb-6">Habla con un humano experto ahora mismo.</p>
 </div>
-<button className="bg-surface-container-lowest text-primary font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95">
+<button type="button" className="bg-surface-container-lowest text-primary font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-2 transition-transform active:scale-95">
                         Iniciar Chat
                         <span className="material-symbols-outlined text-sm">arrow_forward</span>
 </button>
@@ -92,7 +92,7 @@ const Page_ayuda_y_soporte: React.FC = () => {
 </div>
 <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-[10px] text-on-primary font-bold border-2 border-surface-container-highest">+4.9k</div>
 </div>
-<button className="text-primary font-bold text-sm flex items-center gap-2 hover:underline">
+<button type="button" className="text-primary font-bold text-sm flex items-center gap-2 hover:underline">
                             Ir al Foro de Comunidad
                             <span className="material-symbols-outlined text-sm">north_east</span>
 </button>

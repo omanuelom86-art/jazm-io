@@ -13,12 +13,12 @@ const Page_3_embudos_y_oportunidades: React.FC = () => {
 <div className="flex flex-wrap items-center gap-3">
 {/*  Selección de Moneda  */}
 <div className="flex items-center bg-surface-container-low rounded-full p-1 border border-outline-variant/10">
-<button className="px-4 py-1.5 rounded-full text-xs font-bold bg-white shadow-sm text-primary">USD</button>
-<button className="px-4 py-1.5 rounded-full text-xs font-medium text-on-surface-variant hover:bg-surface-container-high">MXN</button>
-<button className="px-4 py-1.5 rounded-full text-xs font-medium text-on-surface-variant hover:bg-surface-container-high">EUR</button>
+<button type="button" className="px-4 py-1.5 rounded-full text-xs font-bold bg-white shadow-sm text-primary">USD</button>
+<button type="button" className="px-4 py-1.5 rounded-full text-xs font-medium text-on-surface-variant hover:bg-surface-container-high">MXN</button>
+<button type="button" className="px-4 py-1.5 rounded-full text-xs font-medium text-on-surface-variant hover:bg-surface-container-high">EUR</button>
 </div>
 {/*  Filtros Avanzados (3.2)  */}
-<button className="flex items-center gap-2 px-5 py-2.5 bg-surface-container-highest rounded-xl text-sm font-semibold hover:bg-outline-variant/30 transition-colors">
+<button type="button" className="flex items-center gap-2 px-5 py-2.5 bg-surface-container-highest rounded-xl text-sm font-semibold hover:bg-outline-variant/30 transition-colors">
 <span className="material-symbols-outlined text-lg" data-icon="tune">tune</span>
                         Filtros Avanzados
                     </button>
@@ -36,7 +36,7 @@ const Page_3_embudos_y_oportunidades: React.FC = () => {
                                 Nuevo Lead
                                 <span className="text-xs bg-surface-container-high px-2 py-0.5 rounded-full text-on-surface-variant">12</span>
 </h3>
-<button className="text-primary hover:bg-primary-container/10 p-1 rounded">
+<button aria-label="Más opciones" type="button" className="text-primary hover:bg-primary-container/10 p-1 rounded">
 <span className="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
 </button>
 </div>
@@ -96,7 +96,7 @@ const Page_3_embudos_y_oportunidades: React.FC = () => {
                                 Calificación
                                 <span className="text-xs bg-surface-container-high px-2 py-0.5 rounded-full text-on-surface-variant">8</span>
 </h3>
-<button className="text-primary hover:bg-primary-container/10 p-1 rounded">
+<button aria-label="Agregar" type="button" className="text-primary hover:bg-primary-container/10 p-1 rounded">
 <span className="material-symbols-outlined" data-icon="add">add</span>
 </button>
 </div>
@@ -126,7 +126,7 @@ const Page_3_embudos_y_oportunidades: React.FC = () => {
                                 Propuesta
                                 <span className="text-xs bg-surface-container-high px-2 py-0.5 rounded-full text-on-surface-variant">5</span>
 </h3>
-<button className="text-primary hover:bg-primary-container/10 p-1 rounded">
+<button aria-label="Más opciones" type="button" className="text-primary hover:bg-primary-container/10 p-1 rounded">
 <span className="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
 </button>
 </div>
@@ -178,12 +178,12 @@ const Page_3_embudos_y_oportunidades: React.FC = () => {
 <p className="text-xs text-on-surface-variant leading-relaxed">
                                 El lead <b>Industrial Tech Corp</b> tiene un perfil similar a cierres exitosos del catálogo de <i>Logística Avanzada</i>. ¿Deseas enviar presentación automática?
                             </p>
-<button className="mt-3 w-full bg-white border border-primary/20 text-primary text-[10px] font-bold py-2 rounded-lg hover:bg-primary hover:text-white transition-colors">
+<button type="button" className="mt-3 w-full bg-white border border-primary/20 text-primary text-[10px] font-bold py-2 rounded-lg hover:bg-primary hover:text-white transition-colors">
                                 Ejecutar Automatización
                             </button>
 </div>
 {/*  CTA Section  */}
-<button className="w-full py-4 rounded-2xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center gap-2 hover:bg-white transition-colors group">
+<button type="button" className="w-full py-4 rounded-2xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center gap-2 hover:bg-white transition-colors group">
 <span className="material-symbols-outlined text-outline group-hover:text-primary" data-icon="upload_file">upload_file</span>
 <span className="text-xs font-bold text-on-surface-variant group-hover:text-primary">Subir Nuevo Catálogo</span>
 </button>

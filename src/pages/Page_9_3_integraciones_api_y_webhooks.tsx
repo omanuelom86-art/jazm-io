@@ -17,7 +17,7 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
               </div>
               <h2 className="text-xl font-bold font-headline">Llaves de API</h2>
             </div>
-            <button className="text-primary text-sm font-semibold hover:bg-surface-container-low px-3 py-1.5 rounded-lg transition-colors">Generar Nueva Llave</button>
+            <button type="button" className="text-primary text-sm font-semibold hover:bg-surface-container-low px-3 py-1.5 rounded-lg transition-colors">Generar Nueva Llave</button>
           </div>
           <div className="space-y-4">
             {/*  Key Row  */}
@@ -32,8 +32,8 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button className="p-2 text-outline hover:text-primary"><span className="material-symbols-outlined">content_copy</span></button>
-                <button className="p-2 text-outline hover:text-error"><span className="material-symbols-outlined">delete</span></button>
+                <button aria-label="Copiar" type="button" className="p-2 text-outline hover:text-primary"><span className="material-symbols-outlined">content_copy</span></button>
+                <button aria-label="Eliminar" type="button" className="p-2 text-outline hover:text-error"><span className="material-symbols-outlined">delete</span></button>
               </div>
             </div>
             {/*  Key Row  */}
@@ -48,8 +48,8 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button className="p-2 text-outline hover:text-primary"><span className="material-symbols-outlined">content_copy</span></button>
-                <button className="p-2 text-outline hover:text-error"><span className="material-symbols-outlined">delete</span></button>
+                <button aria-label="Copiar" type="button" className="p-2 text-outline hover:text-primary"><span className="material-symbols-outlined">content_copy</span></button>
+                <button aria-label="Eliminar" type="button" className="p-2 text-outline hover:text-error"><span className="material-symbols-outlined">delete</span></button>
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
                   <span className="bg-secondary/10 text-secondary text-[10px] font-bold px-2 py-0.5 rounded uppercase">Activo</span>
                   <h3 className="font-bold text-lg mt-2">Notificación Nuevo Lead</h3>
                 </div>
-                <button className="material-symbols-outlined text-outline">more_vert</button>
+                <button type="button" className="material-symbols-outlined text-outline">more_vert</button>
               </div>
               <div className="bg-surface p-3 rounded-lg flex items-center gap-3 mb-4">
                 <span className="material-symbols-outlined text-outline text-sm">link</span>
@@ -115,7 +115,7 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
                   <span className="bg-outline-variant/20 text-outline text-[10px] font-bold px-2 py-0.5 rounded uppercase">Pausado</span>
                   <h3 className="font-bold text-lg mt-2">Cierre de Ventas BI</h3>
                 </div>
-                <button className="material-symbols-outlined text-outline">more_vert</button>
+                <button type="button" className="material-symbols-outlined text-outline">more_vert</button>
               </div>
               <div className="bg-surface p-3 rounded-lg flex items-center gap-3 mb-4">
                 <span className="material-symbols-outlined text-outline text-sm">link</span>
@@ -127,7 +127,7 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t border-outline-variant/10 flex justify-center">
-            <button className="flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
+            <button type="button" className="flex items-center gap-2 text-primary font-semibold hover:gap-3 transition-all">
               Configurar nuevo endpoint
               <span className="material-symbols-outlined">arrow_forward</span>
             </button>
@@ -174,7 +174,7 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
             <div className="bg-inverse-surface text-inverse-on-surface rounded-xl p-4 font-mono text-sm relative overflow-hidden">
               <div className="flex justify-between items-center mb-2 text-outline-variant border-b border-outline-variant/20 pb-2">
                 <span>cURL Request</span>
-                <button className="material-symbols-outlined text-sm">content_copy</button>
+                <button type="button" className="material-symbols-outlined text-sm">content_copy</button>
               </div>
               <pre className="overflow-x-auto py-2"><code>{`curl -X POST https://api.jazm.io/v1/leads \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
@@ -183,8 +183,8 @@ const Page_9_3_integraciones_api_y_webhooks: React.FC = () => {
             </div>
           </div>
           <div className="mt-6 flex gap-4">
-            <a className="text-primary text-sm font-bold flex items-center gap-1" href="#">Ver API Docs <span className="material-symbols-outlined text-sm">open_in_new</span></a>
-            <a className="text-primary text-sm font-bold flex items-center gap-1" href="#">SDK para Node.js <span className="material-symbols-outlined text-sm">download</span></a>
+            <button type="button" className="text-primary text-sm font-bold flex items-center gap-1" >Ver API Docs <span className="material-symbols-outlined text-sm">open_in_new</span></button>
+            <button type="button" className="text-primary text-sm font-bold flex items-center gap-1" >SDK para Node.js <span className="material-symbols-outlined text-sm">download</span></button>
           </div>
         </section>
       </div>

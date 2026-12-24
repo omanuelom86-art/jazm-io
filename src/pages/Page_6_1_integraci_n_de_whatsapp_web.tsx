@@ -87,7 +87,7 @@ const Page_6_1_integraci_n_de_whatsapp_web: React.FC = () => {
 </div>
 <h3 className="text-lg font-bold mb-1">Cifrado de Extremo a Extremo</h3>
 <p className="text-xs text-slate-400 mb-4 leading-relaxed">Tus mensajes y contactos están protegidos bajo protocolos de seguridad bancaria.</p>
-<button className="text-xs font-bold bg-white/10 hover:bg-white/20 py-2 px-4 rounded-lg transition-all">Ver Certificados</button>
+<button type="button" className="text-xs font-bold bg-white/10 hover:bg-white/20 py-2 px-4 rounded-lg transition-all">Ver Certificados</button>
 </div>
 <div className="absolute -right-10 -bottom-10 opacity-10">
 <span className="material-symbols-outlined text-[160px]">security</span>
@@ -99,7 +99,7 @@ const Page_6_1_integraci_n_de_whatsapp_web: React.FC = () => {
 <div className="md:col-span-2 bg-white rounded-xl p-6 shadow-sm ring-1 ring-black/[0.03]">
 <div className="flex items-center justify-between mb-6">
 <h3 className="text-lg font-headline font-bold text-on-surface">Historial de Sincronización</h3>
-<button className="text-primary text-xs font-bold hover:underline">Limpiar log</button>
+<button type="button" className="text-primary text-xs font-bold hover:underline">Limpiar log</button>
 </div>
 <div className="space-y-1">
 <div className="flex items-center justify-between py-4 border-b border-slate-50 last:border-0 hover:bg-surface-container-low px-2 rounded-lg transition-all">
@@ -138,14 +138,14 @@ const Page_6_1_integraci_n_de_whatsapp_web: React.FC = () => {
 <h3 className="text-lg font-headline font-bold text-on-surface mb-4">¿Necesitas ayuda?</h3>
 <p className="text-sm text-on-surface-variant mb-6 leading-relaxed">Si tienes problemas para escanear, asegúrate de tener una conexión a internet estable en ambos dispositivos.</p>
 <div className="space-y-3">
-<a className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm hover:scale-[1.02] transition-transform" href="#">
+<button type="button" className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm hover:scale-[1.02] transition-transform" >
 <span className="text-xs font-bold">Guía de solución</span>
 <span className="material-symbols-outlined text-primary text-sm">open_in_new</span>
-</a>
-<a className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm hover:scale-[1.02] transition-transform" href="#">
+</button>
+<button type="button" className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm hover:scale-[1.02] transition-transform" >
 <span className="text-xs font-bold">Contactar Soporte</span>
 <span className="material-symbols-outlined text-primary text-sm">chat_bubble</span>
-</a>
+</button>
 </div>
 <div className="mt-8 flex justify-center">
 <img className="w-full h-32 object-cover rounded-xl grayscale opacity-30" data-alt="vibrant illustrations of people collaborating digitally in a clean minimal corporate style with blue and green accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd0RpJ7EaVKQmzr3CKeqvg5bejZODx2B26LNhcSwaHPIiAsGOXNCtzGG78ItJuMxvPhs7G-qGxUadX40vArb3-KOX6TBUhxqftEfWHB6q_WUwJfFBh6zFjgnjZbuutkwMFPquwMPLfsKdD9dA3vYvq-sA5k8nbpugS0o1na5SqmXc6sdPcJVqzTcTTT8P16SdzJ2uo4BGOxQ-O7smbEMCyq9NAytOn1ZhnaJcGEP1Kom_aCW5p9XusqP1gBRZh0wwpEOnLY-19WP9M"/>

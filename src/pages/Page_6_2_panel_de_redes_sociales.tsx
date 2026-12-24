@@ -11,7 +11,7 @@ const Page_6_2_panel_de_redes_sociales: React.FC = () => {
 <h1 className="text-4xl font-extrabold text-on-surface font-headline tracking-tight">Social Hub</h1>
 <p className="text-slate-500 mt-2">Gestiona tus interacciones de Facebook e Instagram desde un solo lugar.</p>
 </div>
-<button className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover:opacity-90 transition-all shadow-md">
+<button type="button" className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 hover:opacity-90 transition-all shadow-md">
 <span className="material-symbols-outlined" data-icon="add">add</span>
                     Conectar Nueva Cuenta
                 </button>
@@ -42,7 +42,7 @@ const Page_6_2_panel_de_redes_sociales: React.FC = () => {
 <p className="text-2xl font-extrabold text-secondary">+2.4k</p>
 </div>
 </div>
-<button className="w-full py-2 border-2 border-outline-variant/20 rounded-xl text-sm font-semibold hover:bg-white/40 transition-colors">
+<button type="button" className="w-full py-2 border-2 border-outline-variant/20 rounded-xl text-sm font-semibold hover:bg-white/40 transition-colors">
                         Ver Detalles
                     </button>
 </div>
@@ -70,7 +70,7 @@ const Page_6_2_panel_de_redes_sociales: React.FC = () => {
 <p className="text-2xl font-extrabold text-secondary">4.8%</p>
 </div>
 </div>
-<button className="w-full py-2 border-2 border-outline-variant/20 rounded-xl text-sm font-semibold hover:bg-white/40 transition-colors">
+<button type="button" className="w-full py-2 border-2 border-outline-variant/20 rounded-xl text-sm font-semibold hover:bg-white/40 transition-colors">
                         Ver Detalles
                     </button>
 </div>
@@ -98,7 +98,7 @@ const Page_6_2_panel_de_redes_sociales: React.FC = () => {
 <div className="col-span-12 lg:col-span-8 bg-surface-container-low rounded-xl p-8">
 <div className="flex justify-between items-center mb-6">
 <h3 className="font-headline text-lg font-bold">Últimas Interacciones</h3>
-<a className="text-sky-600 text-sm font-semibold hover:underline" href="#">Ver todo</a>
+<button type="button" className="text-sky-600 text-sm font-semibold hover:underline" >Ver todo</button>
 </div>
 <div className="space-y-4">
 {/*  Interaction 1  */}
@@ -117,7 +117,7 @@ const Page_6_2_panel_de_redes_sociales: React.FC = () => {
 </div>
 <div className="flex items-center gap-4">
 <span className="text-xs text-slate-400">Hace 2m</span>
-<button className="opacity-0 group-hover:opacity-100 bg-surface-container-high p-2 rounded-lg transition-all">
+<button type="button" className="opacity-0 group-hover:opacity-100 bg-surface-container-high p-2 rounded-lg transition-all">
 <span className="material-symbols-outlined text-on-surface text-[18px]" data-icon="reply">reply</span>
 </button>
 </div>
@@ -138,7 +138,7 @@ const Page_6_2_panel_de_redes_sociales: React.FC = () => {
 </div>
 <div className="flex items-center gap-4">
 <span className="text-xs text-slate-400">Hace 15m</span>
-<button className="opacity-0 group-hover:opacity-100 bg-surface-container-high p-2 rounded-lg transition-all">
+<button type="button" className="opacity-0 group-hover:opacity-100 bg-surface-container-high p-2 rounded-lg transition-all">
 <span className="material-symbols-outlined text-on-surface text-[18px]" data-icon="chat_bubble">chat_bubble</span>
 </button>
 </div>
@@ -175,7 +175,7 @@ const Page_6_2_panel_de_redes_sociales: React.FC = () => {
 <p className="text-sm leading-relaxed mb-4">
                             Tus seguidores de **Instagram** están más activos a las **8:00 PM**. Considera programar un post hoy para maximizar el alcance.
                         </p>
-<button className="text-sm font-bold underline hover:no-underline">Programar contenido</button>
+<button type="button" className="text-sm font-bold underline hover:no-underline">Programar contenido</button>
 </div>
 <div className="bg-surface-container-low p-6 rounded-xl">
 <h4 className="font-headline font-bold text-on-surface mb-4">Estado de Conexión</h4>

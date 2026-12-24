@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { notify } from '../lib/ui';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 
@@ -8,7 +9,7 @@ const Page_5_1_selecci_n_de_perfil_de_empleado: React.FC = () => {
 
     const handleQuickDeploy = async (roleName: string) => {
         const { data: { user } } = await supabase.auth.getUser();
-        if (!user) { alert('Debes iniciar sesión real primero.'); return; }
+        if (!user) { notify('Debes iniciar sesión real primero.'); return; }
 
         setDeploying(roleName);
         const newAgent = {
@@ -22,7 +23,7 @@ const Page_5_1_selecci_n_de_perfil_de_empleado: React.FC = () => {
 
         await supabase.from('ai_agents').insert([newAgent]);
         setDeploying(null);
-        alert(`¡${roleName} contratado exitosamente!`);
+        notify(`¡${roleName} contratado exitosamente!`);
         navigate('/3_vista_kanban_multi_estado');
     };
     return (
@@ -61,7 +62,7 @@ const Page_5_1_selecci_n_de_perfil_de_empleado: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                        <button disabled={deploying === 'Ventas'} onClick={() => handleQuickDeploy('Ventas')} className="w-full disabled:opacity-50 bg-primary text-on-primary py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
+                        <button type="button" disabled={deploying === 'Ventas'} onClick={() => handleQuickDeploy('Ventas')} className="w-full disabled:opacity-50 bg-primary text-on-primary py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-primary/20 hover:brightness-110 transition-all">
                             {deploying === 'Ventas' ? 'Desplegando...' : 'Seleccionar Perfil'}
                         </button>
                     </div>
@@ -88,7 +89,7 @@ const Page_5_1_selecci_n_de_perfil_de_empleado: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                        <button disabled={deploying === 'Soporte'} onClick={() => handleQuickDeploy('Soporte')} className="w-full disabled:opacity-50 bg-on-surface text-surface py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-black/5 hover:brightness-125 transition-all">
+                        <button type="button" disabled={deploying === 'Soporte'} onClick={() => handleQuickDeploy('Soporte')} className="w-full disabled:opacity-50 bg-on-surface text-surface py-4 rounded-2xl font-bold text-sm tracking-wide shadow-lg shadow-black/5 hover:brightness-125 transition-all">
                             {deploying === 'Soporte' ? 'Desplegando...' : 'Seleccionar Perfil'}
                         </button>
                     </div>
@@ -115,7 +116,7 @@ const Page_5_1_selecci_n_de_perfil_de_empleado: React.FC = () => {
                                 </div>
                             </div>
                         </div>
-                        <button disabled={deploying === 'Administrativo'} onClick={() => handleQuickDeploy('Administrativo')} className="w-full disabled:opacity-50 bg-surface-container-highest text-on-surface-variant py-4 rounded-2xl font-bold text-sm tracking-wide hover:bg-outline-variant/40 transition-all border border-outline-variant/30">
+                        <button type="button" disabled={deploying === 'Administrativo'} onClick={() => handleQuickDeploy('Administrativo')} className="w-full disabled:opacity-50 bg-surface-container-highest text-on-surface-variant py-4 rounded-2xl font-bold text-sm tracking-wide hover:bg-outline-variant/40 transition-all border border-outline-variant/30">
                             {deploying === 'Administrativo' ? 'Desplegando...' : 'Seleccionar Perfil'}
                         </button>
                     </div>
@@ -125,7 +126,7 @@ const Page_5_1_selecci_n_de_perfil_de_empleado: React.FC = () => {
                     <div className="w-full md:w-1/2">
                         <h4 className="font-headline text-xl font-bold mb-4">¿No encuentras el perfil ideal?</h4>
                         <p className="text-on-surface-variant leading-relaxed mb-6">Nuestra IA puede ser entrenada de forma personalizada utilizando los documentos de tu empresa. Puedes elegir una base y luego cargar manuales específicos.</p>
-                        <button className="flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+                        <button type="button" className="flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
                             Explorar entrenamiento avanzado
                             <span className="material-symbols-outlined">arrow_forward</span>
                         </button>

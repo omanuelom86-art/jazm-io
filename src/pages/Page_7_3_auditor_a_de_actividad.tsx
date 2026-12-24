@@ -81,7 +81,7 @@ const Page_7_3_auditor_a_de_actividad: React.FC = () => {
 <input className="bg-surface-container-lowest border-none rounded-xl px-4 py-3 text-xs font-body focus:ring-2 focus:ring-primary/20" type="date"/>
 </div>
 </div>
-<button className="w-full bg-on-surface text-surface py-3 rounded-xl font-body font-bold text-sm transition-transform active:scale-95">
+<button type="button" className="w-full bg-on-surface text-surface py-3 rounded-xl font-body font-bold text-sm transition-transform active:scale-95">
                             Aplicar Filtros
                         </button>
 </div>
@@ -125,7 +125,7 @@ const Page_7_3_auditor_a_de_actividad: React.FC = () => {
                                 </div>
 </div>
 </div>
-<button className="opacity-0 group-hover:opacity-100 transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 transition-opacity">
 <span className="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="more_vert">more_vert</span>
 </button>
 </div>
@@ -157,7 +157,7 @@ const Page_7_3_auditor_a_de_actividad: React.FC = () => {
                                 </div>
 </div>
 </div>
-<button className="opacity-0 group-hover:opacity-100 transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 transition-opacity">
 <span className="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="more_vert">more_vert</span>
 </button>
 </div>
@@ -189,7 +189,7 @@ const Page_7_3_auditor_a_de_actividad: React.FC = () => {
                                 </div>
 </div>
 </div>
-<button className="opacity-0 group-hover:opacity-100 transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 transition-opacity">
 <span className="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="more_vert">more_vert</span>
 </button>
 </div>
@@ -221,14 +221,14 @@ const Page_7_3_auditor_a_de_actividad: React.FC = () => {
                                 </div>
 </div>
 </div>
-<button className="opacity-0 group-hover:opacity-100 transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 transition-opacity">
 <span className="material-symbols-outlined text-on-surface-variant hover:text-primary" data-icon="more_vert">more_vert</span>
 </button>
 </div>
 </div>
 {/*  Footer Pagination-like state  */}
 <div className="mt-8 pt-8 border-t border-outline-variant/10 flex justify-center">
-<button className="text-primary font-headline font-bold text-sm hover:underline">Ver todo el historial de 2023</button>
+<button type="button" className="text-primary font-headline font-bold text-sm hover:underline">Ver todo el historial de 2023</button>
 </div>
 </div>
 </div>

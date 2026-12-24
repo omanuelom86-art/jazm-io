@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { notify } from '../lib/ui';
+import { askText } from '../lib/ui';
 import { supabase } from '../lib/supabase';
 
 type Lead = {
@@ -51,15 +53,15 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
     };
 
     const handleAddLead = async (columnId: string) => {
-        const title = prompt('Nombre de la Empresa / Nuevo Trato:');
+        const title = await askText({ title: 'Nuevo trato', label: 'Nombre de la empresa', placeholder: 'Ej. Coocique S.A.', submitLabel: 'Siguiente' });
         if (!title) return;
-        const amountInput = prompt('Monto del contrato (Escribe sólo números, ej. 45000):');
-        const subtitle = prompt('Descripción Corta del Servicio:');
+        const amountInput = await askText({ title: 'Monto del contrato', label: 'Monto (solo números)', placeholder: 'Ej. 45000', submitLabel: 'Siguiente' });
+        const subtitle = await askText({ title: 'Descripción del servicio', label: 'Descripción corta (opcional)', placeholder: 'Ej. Suscripción mensual', submitLabel: 'Crear trato' });
 
         const { data: userResponse } = await supabase.auth.getUser();
 
         if (!userResponse.user) {
-            alert('Debes iniciar sesión real primero.');
+            notify('Debes iniciar sesión real primero.');
             return;
         }
 
@@ -77,7 +79,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
 
         const { data, error } = await supabase.from('leads').insert([newLead]).select();
         if (error) {
-            alert('Error guardando en Supabase: ' + error.message);
+            notify('Error guardando en Supabase: ' + error.message);
         } else if (data) {
             const updatedLeads = [...leads, ...data];
             setLeads(updatedLeads);
@@ -107,7 +109,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
         // Impacto en Base de Datos Real (Automático y sigiloso)
         const { error } = await supabase.from('leads').update({ column_id: columnId }).eq('id', draggedLeadId);
         if (error) {
-            alert('Oh no! Hubo un error de sincronización de Supabase: ' + error.message);
+            notify('Oh no! Hubo un error de sincronización de Supabase: ' + error.message);
         }
     };
 
@@ -131,11 +133,11 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
-                    <button onClick={() => alert('Función de Filtros lista para enlazarse.')} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors active:scale-95">
+                    <button type="button" onClick={() => notify('Filtros avanzados: próximamente.')} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors active:scale-95">
                         <span className="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
                         <span>Filtros</span>
                     </button>
-                    <button onClick={() => alert('Administración de etapas lista.')} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors active:scale-95">
+                    <button type="button" onClick={() => notify('Administración de etapas: próximamente.')} className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-high text-on-surface text-sm font-medium hover:bg-surface-container-highest transition-colors active:scale-95">
                         <span className="material-symbols-outlined text-sm" data-icon="view_column">view_column</span>
                         <span>Gestionar Etapas</span>
                     </button>
@@ -159,7 +161,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                     <h3 className="font-headline font-bold text-sm">{col.name}</h3>
                                     <span className="text-xs font-medium text-outline bg-surface-container px-2 py-0.5 rounded-full">{colLeads.length}</span>
                                 </div>
-                                <button onClick={() => alert('Opciones de Etapa en Supabase.')} className="text-outline hover:text-primary transition-colors">
+                                <button aria-label="Más opciones" type="button" onClick={() => notify('Opciones de etapa: próximamente.')} className="text-outline hover:text-primary transition-colors">
                                     <span className="material-symbols-outlined text-sm">more_horiz</span>
                                 </button>
                             </div>
@@ -194,7 +196,7 @@ const Page_3_1_vista_kanban_multi_estado: React.FC = () => {
                                     </div>
                                 )}
 
-                                <button onClick={() => handleAddLead(col.id)} className="w-full py-3 border-2 border-dashed border-outline-variant rounded-xl text-outline hover:text-primary-container hover:bg-surface-container-highest hover:border-primary/40 transition-all text-xs font-bold flex items-center justify-center gap-2 mt-4 active:scale-95 shadow-sm">
+                                <button type="button" onClick={() => handleAddLead(col.id)} className="w-full py-3 border-2 border-dashed border-outline-variant rounded-xl text-outline hover:text-primary-container hover:bg-surface-container-highest hover:border-primary/40 transition-all text-xs font-bold flex items-center justify-center gap-2 mt-4 active:scale-95 shadow-sm">
                                     <span className="material-symbols-outlined text-sm">add</span>
                                     <span>Crear Lead Real Aquí</span>
                                 </button>

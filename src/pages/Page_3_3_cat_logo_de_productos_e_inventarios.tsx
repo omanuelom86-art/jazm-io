@@ -15,11 +15,11 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 <p className="text-on-surface-variant mt-1">Gestione sus productos optimizados para ventas asistidas por IA.</p>
 </div>
 <div className="flex items-center gap-3">
-<button className="bg-surface-container-high px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<button type="button" className="bg-surface-container-high px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
 <span className="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
                         Filtros
                     </button>
-<button className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+<button type="button" className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
 <span className="material-symbols-outlined text-[20px]" data-icon="add_box">add_box</span>
                         Nuevo Producto
                     </button>
@@ -60,7 +60,7 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 <p className="text-sm text-on-surface-variant leading-relaxed mb-6">
                         "El <span className="font-bold text-on-surface">Nexus Hub Pro</span> tiene una alta probabilidad de agotarse en las próximas 48h según la tendencia de los agentes de ventas."
                     </p>
-<button className="w-full py-3 bg-white/50 border border-primary/20 text-primary rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-all">
+<button type="button" className="w-full py-3 bg-white/50 border border-primary/20 text-primary rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-all">
                         GENERAR REPOSICIÓN AUTOMÁTICA
                     </button>
 </div>
@@ -90,8 +90,8 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 </div>
 </div>
 <div className="pt-3 flex gap-2">
-<button className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Editar</button>
-<button className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
+<button type="button" className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Editar</button>
+<button aria-label="Mostrar" type="button" className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
 <span className="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
 </button>
 </div>
@@ -121,8 +121,8 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 </div>
 </div>
 <div className="pt-3 flex gap-2">
-<button className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Editar</button>
-<button className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
+<button type="button" className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Editar</button>
+<button aria-label="Mostrar" type="button" className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
 <span className="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
 </button>
 </div>
@@ -152,8 +152,8 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 </div>
 </div>
 <div className="pt-3 flex gap-2">
-<button className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Editar</button>
-<button className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
+<button type="button" className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Editar</button>
+<button aria-label="Mostrar" type="button" className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
 <span className="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
 </button>
 </div>
@@ -183,8 +183,8 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 </div>
 </div>
 <div className="pt-3 flex gap-2">
-<button className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Reordenar</button>
-<button className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
+<button type="button" className="flex-1 bg-surface-container-high py-2 rounded-xl text-xs font-bold hover:bg-surface-container-highest transition-colors">Reordenar</button>
+<button aria-label="Mostrar" type="button" className="w-10 h-10 flex items-center justify-center bg-primary-container/10 text-primary rounded-xl hover:bg-primary-container hover:text-white transition-all">
 <span className="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
 </button>
 </div>
@@ -196,7 +196,7 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 <div className="bg-surface-container-low rounded-3xl p-2 overflow-hidden">
 <div className="px-6 py-4 flex items-center justify-between">
 <h3 className="font-headline font-bold text-xl">Lista de Movimientos Recientes</h3>
-<button className="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
+<button type="button" className="text-primary text-sm font-bold flex items-center gap-1 hover:underline">
                         Ver historial completo <span className="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
 </button>
 </div>
@@ -227,7 +227,7 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container">Salida Stock</span>
 </td>
 <td className="px-6 py-4 text-right">
-<button className="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</button>
+<button type="button" className="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</button>
 </td>
 </tr>
 <tr className="hover:bg-surface-container transition-colors group">
@@ -244,7 +244,7 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed">Actualización IA</span>
 </td>
 <td className="px-6 py-4 text-right">
-<button className="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</button>
+<button type="button" className="material-symbols-outlined text-outline group-hover:text-primary transition-colors" data-icon="more_vert">more_vert</button>
 </td>
 </tr>
 </tbody>
@@ -253,7 +253,7 @@ const Page_3_3_cat_logo_de_productos_e_inventarios: React.FC = () => {
 </div>
 </div>
 {/*  Floating Action Button (Only on main dashboard-like screens)  */}
-<button className="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-br from-primary to-primary-container text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
+<button type="button" className="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-br from-primary to-primary-container text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50">
 <span className="material-symbols-outlined text-3xl" data-icon="bolt" style={{fontVariationSettings: '\'FILL\' 1'}}>bolt</span>
 </button>
 

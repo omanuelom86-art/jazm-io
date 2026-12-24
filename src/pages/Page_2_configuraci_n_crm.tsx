@@ -11,13 +11,13 @@ const Page_2_configuraci_n_crm: React.FC = () => {
 <span className="text-sky-900 dark:text-sky-100 font-bold tracking-tight">JAZM.IO</span>
 </div>
 <div className="flex items-center gap-6">
-<button className="text-slate-500 dark:text-slate-400 hover:bg-sky-100/50 transition-colors p-1 rounded-full flex items-center">
+<button aria-label="Buscar" type="button" className="text-slate-500 dark:text-slate-400 hover:bg-sky-100/50 transition-colors p-1 rounded-full flex items-center">
 <span className="material-symbols-outlined">search</span>
 </button>
-<button className="text-slate-500 dark:text-slate-400 hover:bg-sky-100/50 transition-colors p-1 rounded-full flex items-center">
+<button type="button" className="text-slate-500 dark:text-slate-400 hover:bg-sky-100/50 transition-colors p-1 rounded-full flex items-center">
 <span className="material-symbols-outlined">account_circle</span>
 </button>
-<button className="text-slate-500 dark:text-slate-400 hover:bg-sky-100/50 transition-colors p-1 rounded-full flex items-center">
+<button aria-label="Configuración" type="button" className="text-slate-500 dark:text-slate-400 hover:bg-sky-100/50 transition-colors p-1 rounded-full flex items-center">
 <span className="material-symbols-outlined">settings</span>
 </button>
 </div>
@@ -35,7 +35,7 @@ const Page_2_configuraci_n_crm: React.FC = () => {
 <span className="material-symbols-outlined text-primary">account_tree</span>
                             Embudo de Ventas (Pipeline)
                         </h3>
-<button className="text-primary font-semibold text-sm hover:underline">Añadir Etapa</button>
+<button type="button" className="text-primary font-semibold text-sm hover:underline">Añadir Etapa</button>
 </div>
 <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
 {/*  Stage Card  */}
@@ -47,8 +47,8 @@ const Page_2_configuraci_n_crm: React.FC = () => {
 <h4 className="font-bold text-on-surface mb-1">Primer Contacto</h4>
 <p className="text-xs text-on-surface-variant mb-4">Lead recién ingresado</p>
 <div className="flex gap-2">
-<button className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-primary"><span className="material-symbols-outlined text-sm">edit</span></button>
-<button className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-error"><span className="material-symbols-outlined text-sm">delete</span></button>
+<button aria-label="Editar" type="button" className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-primary"><span className="material-symbols-outlined text-sm">edit</span></button>
+<button aria-label="Eliminar" type="button" className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-error"><span className="material-symbols-outlined text-sm">delete</span></button>
 </div>
 </div>
 {/*  Stage Card  */}
@@ -60,8 +60,8 @@ const Page_2_configuraci_n_crm: React.FC = () => {
 <h4 className="font-bold text-on-surface mb-1">Calificación</h4>
 <p className="text-xs text-on-surface-variant mb-4">Validación de interés</p>
 <div className="flex gap-2">
-<button className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-primary"><span className="material-symbols-outlined text-sm">edit</span></button>
-<button className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-error"><span className="material-symbols-outlined text-sm">delete</span></button>
+<button aria-label="Editar" type="button" className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-primary"><span className="material-symbols-outlined text-sm">edit</span></button>
+<button aria-label="Eliminar" type="button" className="p-2 rounded-lg bg-surface-container-low text-outline hover:text-error"><span className="material-symbols-outlined text-sm">delete</span></button>
 </div>
 </div>
 {/*  Stage Card  */}
@@ -100,7 +100,7 @@ const Page_2_configuraci_n_crm: React.FC = () => {
 </div>
 <span className="text-[10px] font-bold text-primary uppercase">Editable</span>
 </div>
-<button className="w-full py-2 border-2 border-dashed border-outline-variant rounded-lg text-xs font-bold text-outline-variant hover:border-primary hover:text-primary transition-all">
+<button type="button" className="w-full py-2 border-2 border-dashed border-outline-variant rounded-lg text-xs font-bold text-outline-variant hover:border-primary hover:text-primary transition-all">
                                 + CREAR CAMPO PERSONALIZADO
                             </button>
 </div>
@@ -168,7 +168,7 @@ const Page_2_configuraci_n_crm: React.FC = () => {
 <span>¿Busca crédito bancario?</span>
 </li>
 </ul>
-<button className="mt-4 w-full py-2 bg-white/10 rounded-lg text-xs font-bold hover:bg-white/20 transition-colors">+ Añadir Pregunta IA</button>
+<button type="button" className="mt-4 w-full py-2 bg-white/10 rounded-lg text-xs font-bold hover:bg-white/20 transition-colors">+ Añadir Pregunta IA</button>
 </div>
 <div className="pt-4">
 <div className="flex items-center justify-between mb-4">

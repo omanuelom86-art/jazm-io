@@ -33,8 +33,8 @@ const Page_8_configuraci_n_del_widget: React.FC = () => {
                 <div>
                   <label className="block text-sm font-semibold mb-3 text-on-surface-variant">Posición en Pantalla</label>
                   <div className="flex p-1 bg-surface-container-low rounded-2xl">
-                    <button className="flex-1 py-2 text-sm font-semibold bg-white text-primary rounded-xl shadow-sm">Derecha</button>
-                    <button className="flex-1 py-2 text-sm font-semibold text-on-surface-variant">Izquierda</button>
+                    <button type="button" className="flex-1 py-2 text-sm font-semibold bg-white text-primary rounded-xl shadow-sm">Derecha</button>
+                    <button type="button" className="flex-1 py-2 text-sm font-semibold text-on-surface-variant">Izquierda</button>
                   </div>
                 </div>
               </div>
@@ -92,7 +92,7 @@ const Page_8_configuraci_n_del_widget: React.FC = () => {
   });
 </script>
 `}</code></pre>
-              <button className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs font-semibold backdrop-blur-md transition-colors">
+              <button type="button" className="absolute top-4 right-4 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs font-semibold backdrop-blur-md transition-colors">
                 <span className="material-symbols-outlined text-sm">content_copy</span>
                 Copiar Código
               </button>
@@ -137,7 +137,7 @@ const Page_8_configuraci_n_del_widget: React.FC = () => {
                       <p className="text-xs font-bold leading-none">Jazmín</p>
                       <p className="text-[10px] opacity-80">Asistente Virtual</p>
                     </div>
-                    <button className="ml-auto">
+                    <button aria-label="Cerrar" type="button" className="ml-auto">
                       <span className="material-symbols-outlined text-sm">close</span>
                     </button>
                   </div>

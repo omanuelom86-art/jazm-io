@@ -23,8 +23,8 @@ const Page_1_4_insights_predictivos_ia: React.FC = () => {
 <h3 className="text-3xl font-bold font-headline text-on-background">Oportunidad de cierre detectada</h3>
 <p className="text-on-surface-variant leading-relaxed">El lead <span className="font-semibold text-primary">Rodrigo Valdivia</span> ha interactuado con la propuesta de precios 4 veces en las últimas 2 horas. Probabilidad de cierre: <span className="text-secondary font-bold">94%</span>.</p>
 <div className="flex gap-4 pt-4">
-<button className="px-8 py-3 bg-primary text-white rounded-xl font-bold text-sm shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform">Llamar Ahora</button>
-<button className="px-8 py-3 bg-surface-container-highest text-on-surface rounded-xl font-bold text-sm hover:bg-surface-variant transition-colors">Ver Perfil</button>
+<button type="button" className="px-8 py-3 bg-primary text-white rounded-xl font-bold text-sm shadow-xl shadow-primary/20 hover:scale-[1.02] transition-transform">Llamar Ahora</button>
+<button type="button" className="px-8 py-3 bg-surface-container-highest text-on-surface rounded-xl font-bold text-sm hover:bg-surface-variant transition-colors">Ver Perfil</button>
 </div>
 </div>
 <div className="w-full md:w-1/3 aspect-square relative rounded-2xl overflow-hidden">
@@ -68,7 +68,7 @@ const Page_1_4_insights_predictivos_ia: React.FC = () => {
 <p className="text-sm text-on-surface-variant leading-relaxed mb-8 flex-1">
                         7 leads han estado inactivos por más de <span className="font-bold">10 días</span>. Se recomienda enviar una campaña de reactivación automatizada hoy mismo.
                     </p>
-<button className="w-full py-3 bg-error text-white rounded-xl font-bold text-sm shadow-lg shadow-error/20 flex items-center justify-center gap-2">
+<button type="button" className="w-full py-3 bg-error text-white rounded-xl font-bold text-sm shadow-lg shadow-error/20 flex items-center justify-center gap-2">
 <span className="material-symbols-outlined text-base">auto_fix_high</span>
                         Lanzar Campaña IA
                     </button>
@@ -106,7 +106,7 @@ const Page_1_4_insights_predictivos_ia: React.FC = () => {
 <span className="material-symbols-outlined text-[160px]">insights</span>
 </div>
 <div className="mt-8 z-10">
-<button className="text-sm font-bold flex items-center gap-2 hover:translate-x-2 transition-transform">
+<button type="button" className="text-sm font-bold flex items-center gap-2 hover:translate-x-2 transition-transform">
                              Descargar Reporte Predictivo
                              <span className="material-symbols-outlined text-sm">arrow_forward</span>
 </button>
@@ -116,7 +116,7 @@ const Page_1_4_insights_predictivos_ia: React.FC = () => {
 </div>
 {/*  Floating Action Button Contextual (IA Chat)  */}
 <div className="fixed bottom-8 right-8 z-50">
-<button className="w-16 h-16 bg-white shadow-2xl rounded-2xl flex items-center justify-center text-primary hover:scale-110 transition-transform group">
+<button type="button" className="w-16 h-16 bg-white shadow-2xl rounded-2xl flex items-center justify-center text-primary hover:scale-110 transition-transform group">
 <span className="material-symbols-outlined text-4xl group-hover:hidden">smart_toy</span>
 <span className="material-symbols-outlined text-4xl hidden group-hover:block" style={{fontVariationSettings: '\'FILL\' 1'}}>chat_bubble</span>
 </button>

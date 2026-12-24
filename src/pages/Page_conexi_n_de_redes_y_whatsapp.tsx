@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from 'react';
+import { notify } from '../lib/ui';
+import { askText } from '../lib/ui';
 import { supabase } from '../lib/supabase';
 
 type Connection = {
@@ -29,11 +31,11 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
     };
 
     const handleConnect = async (channel: string) => {
-        const ident = prompt(`Ingresa tu cuenta para ${channel} (Ej. +34 600... / @cuenta):`);
+        const ident = await askText({ title: `Conectar ${channel}`, label: 'Tu cuenta o número', placeholder: 'Ej. +506 8888-8888 o @cuenta', submitLabel: 'Conectar' });
         if (!ident) return;
         const { data: userResponse } = await supabase.auth.getUser();
         if (!userResponse.user) {
-            alert('Debes iniciar sesión real primero.');
+            notify('Debes iniciar sesión real primero.');
             return;
         }
 
@@ -44,7 +46,7 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
             user_id: userResponse.user.id
         }]);
 
-        if (error) alert('Error: ' + error.message);
+        if (error) notify('Error: ' + error.message);
         else fetchConnections();
     };
     return (
@@ -76,7 +78,7 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <button onClick={() => handleConnect('WhatsApp')} className="text-primary font-bold text-sm hover:underline">Vincular Nueva Línea</button>
+                                <button type="button" onClick={() => handleConnect('WhatsApp')} className="text-primary font-bold text-sm hover:underline">Vincular Nueva Línea</button>
                             </div>
                             <div className="bg-surface-container-highest/30 rounded-2xl p-6 mb-6">
                                 <p className="text-sm font-medium text-slate-600 mb-4 uppercase tracking-tighter">Estado de la conexión</p>
@@ -88,7 +90,7 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex gap-4">
-                            <button onClick={fetchConnections} className="bg-primary text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20">
+                            <button type="button" onClick={fetchConnections} className="bg-primary text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 shadow-lg shadow-primary/20">
                                 <span className="material-symbols-outlined">sync</span>
                                 {loading ? 'Sincronizando...' : 'Refrescar Servidor'}
                             </button>
@@ -142,8 +144,8 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
                                 <p className="text-on-surface-variant">Configura qué agentes atenderán cada línea de entrada.</p>
                             </div>
                             <div className="flex gap-2">
-                                <button className="bg-surface-container-high px-4 py-2 rounded-xl text-sm font-semibold">Reglas Globales</button>
-                                <button className="bg-surface-container-high px-4 py-2 rounded-xl text-sm font-semibold">Historial de Flujos</button>
+                                <button type="button" className="bg-surface-container-high px-4 py-2 rounded-xl text-sm font-semibold">Reglas Globales</button>
+                                <button type="button" className="bg-surface-container-high px-4 py-2 rounded-xl text-sm font-semibold">Historial de Flujos</button>
                             </div>
                         </div>
                         <div className="overflow-x-auto">
@@ -184,8 +186,8 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
                                                 <span className="px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs font-bold uppercase tracking-tight">{conn.status}</span>
                                             </td>
                                             <td className="py-6 px-2 text-right">
-                                                <button onClick={() => alert('Falta crear la vista de Asignar. En proceso.')} className="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">link</button>
-                                                <button onClick={async () => { await supabase.from('whatsapp_connections').delete().eq('id', conn.id); fetchConnections(); }} className="material-symbols-outlined ml-2 text-slate-400 hover:text-error transition-colors">delete</button>
+                                                <button type="button" onClick={() => notify('Asignar agente: próximamente.')} className="material-symbols-outlined text-slate-400 hover:text-primary transition-colors">link</button>
+                                                <button type="button" onClick={async () => { await supabase.from('whatsapp_connections').delete().eq('id', conn.id); fetchConnections(); }} className="material-symbols-outlined ml-2 text-slate-400 hover:text-error transition-colors">delete</button>
                                             </td>
                                         </tr>
                                     ))}
@@ -242,7 +244,7 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
                 </div>
             </section>
             {/*  Dynamic FAB (Contextual for Home/Dashboard/Comms)  */}
-            <button className="fixed bottom-8 right-8 w-16 h-16 bg-primary rounded-full text-white shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+            <button type="button" className="fixed bottom-8 right-8 w-16 h-16 bg-primary rounded-full text-white shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
                 <span className="material-symbols-outlined text-3xl">chat</span>
             </button>
 

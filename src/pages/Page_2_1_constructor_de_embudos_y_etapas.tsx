@@ -16,10 +16,10 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
                     </p>
 </div>
 <div className="flex gap-3">
-<button className="px-6 py-2.5 bg-surface-container-high text-on-surface font-semibold rounded-xl text-sm hover:bg-surface-dim transition-colors">
+<button type="button" className="px-6 py-2.5 bg-surface-container-high text-on-surface font-semibold rounded-xl text-sm hover:bg-surface-dim transition-colors">
                         Vista Previa
                     </button>
-<button className="px-6 py-2.5 bg-primary text-white font-semibold rounded-xl text-sm shadow-md hover:bg-primary-container transition-all">
+<button type="button" className="px-6 py-2.5 bg-primary text-white font-semibold rounded-xl text-sm shadow-md hover:bg-primary-container transition-all">
                         Guardar Cambios
                     </button>
 </div>
@@ -32,7 +32,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
 <div className="p-3 bg-primary/10 text-primary rounded-2xl">
 <span className="material-symbols-outlined" data-icon="search">search</span>
 </div>
-<button className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
 <span className="material-symbols-outlined" data-icon="more_vert">more_vert</span>
 </button>
 </div>
@@ -52,7 +52,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
 <div className="p-3 bg-secondary/10 text-secondary rounded-2xl">
 <span className="material-symbols-outlined" data-icon="fact_check">fact_check</span>
 </div>
-<button className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
 <span className="material-symbols-outlined" data-icon="more_vert">more_vert</span>
 </button>
 </div>
@@ -72,7 +72,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
 <div className="p-3 bg-tertiary/10 text-tertiary rounded-2xl">
 <span className="material-symbols-outlined" data-icon="description">description</span>
 </div>
-<button className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
 <span className="material-symbols-outlined" data-icon="more_vert">more_vert</span>
 </button>
 </div>
@@ -92,7 +92,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
 <div className="p-3 bg-primary-container/10 text-primary-container rounded-2xl">
 <span className="material-symbols-outlined" data-icon="handshake">handshake</span>
 </div>
-<button className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
+<button aria-label="Más opciones" type="button" className="opacity-0 group-hover:opacity-100 p-1 text-outline hover:text-on-surface transition-opacity">
 <span className="material-symbols-outlined" data-icon="more_vert">more_vert</span>
 </button>
 </div>
@@ -107,7 +107,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
 </div>
 </div>
 {/*  Add New Stage Placeholder  */}
-<button className="border-2 border-dashed border-outline-variant/40 rounded-3xl p-6 flex flex-col items-center justify-center gap-4 text-outline hover:border-primary/40 hover:text-primary transition-all bg-white/20">
+<button type="button" className="border-2 border-dashed border-outline-variant/40 rounded-3xl p-6 flex flex-col items-center justify-center gap-4 text-outline hover:border-primary/40 hover:text-primary transition-all bg-white/20">
 <div className="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
 <span className="material-symbols-outlined" data-icon="add">add</span>
 </div>
@@ -153,7 +153,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
 </div>
 </div>
 <div className="mt-8">
-<button className="text-primary font-bold text-sm flex items-center gap-2 hover:translate-x-1 transition-transform">
+<button type="button" className="text-primary font-bold text-sm flex items-center gap-2 hover:translate-x-1 transition-transform">
 <span className="material-symbols-outlined" data-icon="add_circle">add_circle</span>
                             Añadir Trigger de Automatización
                         </button>
@@ -194,7 +194,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
                                 "La etapa de <strong>'Cualificación'</strong> presenta un cuello de botella. Considera añadir una automatización de calificación por formulario para agilizar el proceso."
                             </p>
 </div>
-<button className="mt-6 w-full py-3 bg-white text-on-surface font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-primary hover:text-white transition-all shadow-sm">
+<button type="button" className="mt-6 w-full py-3 bg-white text-on-surface font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-primary hover:text-white transition-all shadow-sm">
                             Aplicar Recomendación
                         </button>
 </div>
@@ -203,7 +203,7 @@ const Page_2_1_constructor_de_embudos_y_etapas: React.FC = () => {
 </section>
 {/*  Dynamic Island Action Floating Button  */}
 <div className="fixed bottom-8 right-8 z-50">
-<button className="w-16 h-16 bg-on-surface text-surface rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform group">
+<button aria-label="Agregar" type="button" className="w-16 h-16 bg-on-surface text-surface rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform group">
 <span className="material-symbols-outlined transition-transform group-hover:rotate-90" data-icon="add" style={{fontSize: '2rem'}}>add</span>
 </button>
 </div>

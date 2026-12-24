@@ -140,7 +140,7 @@ const Page_estad_sticas_de_agentes_ia: React.FC = () => {
 <p className="text-sm font-semibold text-on-surface">Tono de voz ajustado a 'Empresarial Suave'.</p>
 </div>
 </div>
-<button className="mt-8 py-3 bg-white text-primary border border-primary/20 rounded-xl font-bold text-sm hover:bg-primary/5 transition-colors">
+<button type="button" className="mt-8 py-3 bg-white text-primary border border-primary/20 rounded-xl font-bold text-sm hover:bg-primary/5 transition-colors">
                         Ver Log Completo
                     </button>
 </div>

@@ -66,7 +66,7 @@ const Page_panel_s_per_administrador: React.FC = () => {
 <div className="lg:col-span-7">
 <div className="flex justify-between items-center mb-6">
 <h3 className="text-xl font-bold">Empresas Activas</h3>
-<button className="text-primary text-sm font-bold flex items-center gap-1 hover:underline">Ver todas <span className="material-symbols-outlined text-sm">arrow_forward</span></button>
+<button type="button" className="text-primary text-sm font-bold flex items-center gap-1 hover:underline">Ver todas <span className="material-symbols-outlined text-sm">arrow_forward</span></button>
 </div>
 <div className="space-y-3">
 <div className="bg-surface-container-lowest rounded-2xl p-4 flex items-center gap-4 group hover:bg-surface-container transition-colors">
@@ -81,7 +81,7 @@ const Page_panel_s_per_administrador: React.FC = () => {
 <p className="text-xs font-bold text-secondary">ACTIVA</p>
 <p className="text-[10px] text-on-surface-variant">Corte: 15 Oct</p>
 </div>
-<button className="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-all">
+<button type="button" className="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-all">
 <span className="material-symbols-outlined text-sm">login</span>
 </button>
 </div>
@@ -97,7 +97,7 @@ const Page_panel_s_per_administrador: React.FC = () => {
 <p className="text-xs font-bold text-secondary">ACTIVA</p>
 <p className="text-[10px] text-on-surface-variant">Corte: 02 Nov</p>
 </div>
-<button className="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-all">
+<button type="button" className="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-all">
 <span className="material-symbols-outlined text-sm">login</span>
 </button>
 </div>
@@ -113,7 +113,7 @@ const Page_panel_s_per_administrador: React.FC = () => {
 <p className="text-xs font-bold text-error">RETRASO PAGO</p>
 <p className="text-[10px] text-on-surface-variant">Vencido: 28 Sep</p>
 </div>
-<button className="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-all">
+<button type="button" className="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-high group-hover:bg-primary group-hover:text-white transition-all">
 <span className="material-symbols-outlined text-sm">login</span>
 </button>
 </div>
@@ -152,32 +152,32 @@ const Page_panel_s_per_administrador: React.FC = () => {
 <p className="text-xs font-bold mb-1">Error Login Agente IA</p>
 <p className="text-[10px] text-on-surface-variant">Cliente: Global Health. Reajuste de permisos...</p>
 </div>
-<button className="w-full py-3 bg-on-surface text-surface rounded-2xl text-xs font-bold mt-4 hover:opacity-90 transition-opacity">Ver Centro de Tickets</button>
+<button type="button" className="w-full py-3 bg-on-surface text-surface rounded-2xl text-xs font-bold mt-4 hover:opacity-90 transition-opacity">Ver Centro de Tickets</button>
 </div>
 </div>
 </div>
 </div>
 </section>
-<button className="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center z-50">
+<button aria-label="Agregar" type="button" className="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center z-50">
 <span className="material-symbols-outlined">add</span>
 </button>
 <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-slate-50/80 backdrop-blur-xl px-6 py-3 flex justify-around items-center z-50 border-t border-transparent">
-<a className="flex flex-col items-center gap-1 text-slate-500" href="#">
+<button type="button" className="flex flex-col items-center gap-1 text-slate-500" >
 <span className="material-symbols-outlined">dashboard</span>
 <span className="text-[10px] font-medium">Control</span>
-</a>
-<a className="flex flex-col items-center gap-1 text-slate-500" href="#">
+</button>
+<button type="button" className="flex flex-col items-center gap-1 text-slate-500" >
 <span className="material-symbols-outlined">groups</span>
 <span className="text-[10px] font-medium">CRM</span>
-</a>
-<a className="flex flex-col items-center gap-1 text-sky-700 font-bold" href="#">
+</button>
+<button type="button" className="flex flex-col items-center gap-1 text-sky-700 font-bold" >
 <span className="material-symbols-outlined">admin_panel_settings</span>
 <span className="text-[10px] font-medium">Admin</span>
-</a>
-<a className="flex flex-col items-center gap-1 text-slate-500" href="#">
+</button>
+<button type="button" className="flex flex-col items-center gap-1 text-slate-500" >
 <span className="material-symbols-outlined">person</span>
 <span className="text-[10px] font-medium">Perfil</span>
-</a>
+</button>
 </nav>
 
         </div>
