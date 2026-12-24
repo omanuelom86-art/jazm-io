@@ -20,7 +20,7 @@ const Page_conexi_n_de_redes_y_whatsapp: React.FC = () => {
 
     const fetchConnections = async () => {
         setLoading(true);
-        const { data, error } = await supabase.from('whatsapp_connections').select(`
+        const { data } = await supabase.from('whatsapp_connections').select(`
             *,
             ai_agents (name, avatar_icon)
         `);

@@ -19,7 +19,7 @@ const Page_gesti_n_de_empleados_virtuales: React.FC = () => {
 
     useEffect(() => {
         const fetchAgents = async () => {
-            const { data, error } = await supabase.from('ai_agents').select('*');
+            const { data } = await supabase.from('ai_agents').select('*');
             if (data) setAgents(data);
             setLoading(false);
         };

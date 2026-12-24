@@ -1,26 +1,30 @@
 import { createClient } from '@supabase/supabase-js';
 
 /**
- * Supabase Client con Soporte Multi-Tenant
- * Este cliente incluye helpers para manejar el `tenant_id` automáticamente
- * y asegurar que los datos estén aislados por empresa.
+ * Cliente de Supabase.
+ * Los datos se aíslan por usuario con RLS (auth.uid() = user_id).
+ * No usar metadatos editables por el usuario (user_metadata) para filtrar datos.
  */
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://your-project.supabase.co';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'your-anon-key';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error('Faltan VITE_SUPABASE_URL o VITE_SUPABASE_ANON_KEY en las variables de entorno.');
+}
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-// Helper para obtener el Tenant ID actual del usuario logueado
-export const getCurrentTenantId = async () => {
+// Id del usuario autenticado (el que usan las políticas RLS).
+export const getCurrentUserId = async (): Promise<string | null> => {
     const { data: { user } } = await supabase.auth.getUser();
-    return user?.user_metadata?.tenant_id || 'default_tenant';
+    return user?.id ?? null;
 };
 
 /**
- * Hook/Helper para consultas con RLS forzado
+ * Consulta sobre una tabla. El filtrado por dueño lo hace RLS en Supabase.
  * Uso: const { data } = await supabaseFromTenant('leads').select('*')
  */
 export const supabaseFromTenant = (table: string) => {
-    return supabase.from(table); // El RLS en Supabase se encargará del filtrado por tenant_id
+    return supabase.from(table);
 };
